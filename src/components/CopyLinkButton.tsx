@@ -1,0 +1,40 @@
+"use client";
+
+import { useState } from "react";
+import { Check, Share2 } from "lucide-react";
+
+export function CopyLinkButton({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      const url = `${window.location.origin}/verify/${encodeURIComponent(code)}`;
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-live="polite"
+      className="btn-press no-print inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+    >
+      {copied ? (
+        <>
+          <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+          Link Copied
+        </>
+      ) : (
+        <>
+          <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+          Share Link
+        </>
+      )}
+    </button>
+  );
+}

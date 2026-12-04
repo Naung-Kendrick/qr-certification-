@@ -1,0 +1,55 @@
+import { NextResponse } from "next/server";
+import { isAdminAuthenticated } from "@/lib/auth";
+import { createCertificate, listCertificates } from "@/lib/storage";
+import type { CertificateInput } from "@/lib/types";
+
+export async function GET() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const certificates = await listCertificates();
+    return NextResponse.json({ certificates });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to list certificates";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const body = (await request.json()) as Partial<CertificateInput>;
+    if (!body.code?.trim() || !body.studentName?.trim() || !body.program?.trim()) {
+      return NextResponse.json(
+        { error: "Certificate code, student name, and program are required." },
+        { status: 400 }
+      );
+    }
+
+    const input: CertificateInput = {
+      code: body.code.trim().toUpperCase(),
+      studentName: body.studentName.trim(),
+      studentId: (body.studentId ?? "").trim(),
+      program: body.program.trim(),
+      institution: (body.institution ?? "Horizon Institute of Technology").trim(),
+      issueDate: body.issueDate || new Date().toISOString().slice(0, 10),
+      photoUrl: body.photoUrl?.trim() || "/samples/student-1.svg",
+      approvalStatus: body.approvalStatus || "approved",
+      approvedBy: (body.approvedBy ?? "Office of the Academic Registrar").trim(),
+      approvedAt: body.approvedAt || new Date().toISOString().slice(0, 10),
+      evidenceNote: (body.evidenceNote ?? "").trim(),
+      evidenceImageUrl: (body.evidenceImageUrl ?? "").trim(),
+    };
+
+    const certificate = await createCertificate(input);
+    return NextResponse.json({ certificate }, { status: 201 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to create certificate";
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
+}

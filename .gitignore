@@ -33,6 +33,10 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local dev fallback storage (production uses Supabase)
+/data/
+/public/uploads/
+
 # vercel
 .vercel
 
