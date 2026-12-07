@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
+import { getPublicVerifyUrl } from "@/lib/publicUrl";
 
 export function CopyLinkButton({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
     try {
-      const url = `${window.location.origin}/verify/${encodeURIComponent(code)}`;
+      const url = getPublicVerifyUrl(code);
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);

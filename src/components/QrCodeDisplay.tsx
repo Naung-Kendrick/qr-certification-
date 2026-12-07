@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { AlertTriangle, Check, Copy, Download } from "lucide-react";
+import { getPublicVerifyUrl } from "@/lib/publicUrl";
 
 interface QrCodeDisplayProps {
   code: string;
@@ -28,14 +29,18 @@ export function QrCodeDisplay({
 
   useEffect(() => {
     let cancelled = false;
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const hostname = typeof window !== "undefined" ? window.location.hostname : "";
-    const fullUrl = `${origin}/verify/${encodeURIComponent(code)}`;
-    const localFlag =
-      hostname === "localhost" ||
-      hostname === "127.0.0.1" ||
-      hostname.startsWith("10.") ||
-      hostname.startsWith("192.168.");
+    const fullUrl = getPublicVerifyUrl(code);
+    let localFlag = false;
+    try {
+      const parsed = new URL(fullUrl);
+      localFlag =
+        parsed.hostname === "localhost" ||
+        parsed.hostname === "127.0.0.1" ||
+        parsed.hostname.startsWith("10.") ||
+        parsed.hostname.startsWith("192.168.");
+    } catch {
+      localFlag = false;
+    }
 
     const exportSize = 800;
     const canvas = document.createElement("canvas");
