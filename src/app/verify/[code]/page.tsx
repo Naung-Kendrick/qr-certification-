@@ -293,29 +293,39 @@ async function CertificateRecord({
 
           {/* Mobile-First Order: Portrait first on phones; Right Column on md+ */}
           <div className="mt-6 grid items-start gap-7 md:mt-7 md:grid-cols-[1fr_214px] md:gap-9">
-            {/* Student Portrait & QR Badge */}
+            {/* Student Portrait (with stamped official seal on bottom-left corner) & QR Badge */}
             <div className="order-first flex flex-col items-center gap-4 md:order-last">
-              {/* Ceremonial Matte Portrait Frame */}
-              <div className="w-44 overflow-hidden rounded-xl border border-[#C9A234]/60 bg-white p-1.5 shadow-md ring-1 ring-[#0B1F3A]/10 sm:w-48">
-                <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={cert.photoUrl || "/samples/student-1.svg"}
-                    alt={`ID portrait of ${cert.studentName}`}
-                    className="aspect-[4/5] w-full object-cover"
-                  />
-                </div>
-                <div className="mt-1.5 flex items-center justify-between rounded-md bg-[#FAF8F2] px-2 py-1">
-                  <span className="font-mono text-[11px] font-bold text-[#0B1F3A]">
-                    {cert.studentId || cert.code}
-                  </span>
-                  {cert.approvalStatus === "approved" && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                      <BadgeCheck className="h-3 w-3" aria-hidden="true" />
-                      Verified
+              {/* Ceremonial Matte Portrait Frame + Official Stamp */}
+              <div className="relative w-44 sm:w-48">
+                <div className="overflow-hidden rounded-xl border border-[#C9A234]/60 bg-white p-1.5 shadow-md ring-1 ring-[#0B1F3A]/10">
+                  <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cert.photoUrl || "/samples/student-1.svg"}
+                      alt={`ID portrait of ${cert.studentName}`}
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  </div>
+                  <div className="mt-1.5 flex items-center justify-between rounded-md bg-[#FAF8F2] px-2 py-1">
+                    <span className="font-mono text-[11px] font-bold text-[#0B1F3A]">
+                      {cert.studentId || cert.code}
                     </span>
-                  )}
+                    {cert.approvalStatus === "approved" && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                        <BadgeCheck className="h-3 w-3" aria-hidden="true" />
+                        Verified
+                      </span>
+                    )}
+                  </div>
                 </div>
+
+                {/* Official Red Ink Stamp overlapping bottom-left of portrait */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/official-seal.png"
+                  alt="Official T.L.G (P.S.L.F) Department Seal"
+                  className="pointer-events-none absolute -bottom-6 -left-10 z-20 h-24 w-24 select-none object-contain opacity-95 mix-blend-multiply sm:-bottom-7 sm:-left-12 sm:h-28 sm:w-28"
+                />
               </div>
 
               {/* Framed Verification QR */}
@@ -382,25 +392,17 @@ async function CertificateRecord({
                 <span>hands-on experience.</span>
               </p>
 
-              {/* Official Department Seal & Authorized Signatory Row */}
+              {/* Registry Record & Authorized Signatory Row */}
               <div className="mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 sm:flex-row">
-                <div className="flex items-center gap-3.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/official-seal.png"
-                    alt="Official T.L.G (P.S.L.F) Department Seal"
-                    className="h-20 w-20 shrink-0 object-contain mix-blend-multiply sm:h-24 sm:w-24"
-                  />
-                  <div className="text-left">
-                    <div className="text-[10px] font-bold tracking-[0.16em] text-[#8B6914] uppercase">
-                      Registry Record
-                    </div>
-                    <div className="font-mono text-xs font-bold text-[#091B34]">
-                      {cert.code}
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-slate-600">
-                      Issued {cert.issueDate}
-                    </div>
+                <div className="text-center sm:text-left">
+                  <div className="text-[10px] font-bold tracking-[0.16em] text-[#8B6914] uppercase">
+                    Registry Record
+                  </div>
+                  <div className="font-mono text-xs font-bold text-[#091B34]">
+                    {cert.code}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-slate-600">
+                    Issued {cert.issueDate}
                   </div>
                 </div>
 
