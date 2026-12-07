@@ -186,12 +186,13 @@ export function AdminDashboard({
 
   const openCreate = () => {
     const nextNum = String(certificates.length + 1).padStart(3, "0");
+    const nextNum4 = String(certificates.length + 1).padStart(4, "0");
     setEditingId(null);
     setFormError("");
     setForm({
       ...EMPTY_FORM,
       code: `CERT-${new Date().getFullYear()}-${nextNum}`,
-      studentId: `STU-${new Date().getFullYear()}-${nextNum}`,
+      studentId: `TISTU-${new Date().getFullYear()}-B2-${nextNum4}`,
       issueDate: new Date().toISOString().slice(0, 10),
       approvedAt: new Date().toISOString().slice(0, 10),
     });
@@ -817,7 +818,11 @@ export function AdminDashboard({
                           QR
                         </button>
                         <Link
-                          href={`/verify/${encodeURIComponent(cert.code)}`}
+                          href={
+                            cert.verifyToken
+                              ? `/verify/${encodeURIComponent(cert.code)}?t=${encodeURIComponent(cert.verifyToken)}`
+                              : `/verify/${encodeURIComponent(cert.code)}`
+                          }
                           target="_blank"
                           className="btn-press inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700"
                         >
@@ -927,7 +932,11 @@ export function AdminDashboard({
                                 QR
                               </button>
                               <Link
-                                href={`/verify/${encodeURIComponent(cert.code)}`}
+                                href={
+                                  cert.verifyToken
+                                    ? `/verify/${encodeURIComponent(cert.code)}?t=${encodeURIComponent(cert.verifyToken)}`
+                                    : `/verify/${encodeURIComponent(cert.code)}`
+                                }
                                 target="_blank"
                                 className="btn-press inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                               >
@@ -1482,7 +1491,11 @@ export function AdminDashboard({
             </h3>
             <p className="mt-1 mb-5 text-xs text-slate-500">{qrCert.program}</p>
 
-            <QrCodeDisplay code={qrCert.code} size={196} />
+            <QrCodeDisplay
+              code={qrCert.code}
+              token={qrCert.verifyToken}
+              size={196}
+            />
           </div>
         </div>
       )}

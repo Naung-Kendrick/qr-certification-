@@ -64,13 +64,14 @@ const STUDENT_NAMES = [
 
 const SEED_CERTIFICATES: Certificate[] = STUDENT_NAMES.map((studentName, idx) => {
   const num = String(idx + 1).padStart(3, "0");
+  const num4 = String(idx + 1).padStart(4, "0");
   const isMalePrefix = studentName.startsWith("Maung ") || studentName.startsWith("Mai ");
   const timestamp = new Date(Date.UTC(2026, 11, 1, 9, idx)).toISOString();
   return {
     id: `00000000-0000-4000-8000-000000000${num}`,
     code: `CERT-2026-${num}`,
     studentName,
-    studentId: `STU-2026-${num}`,
+    studentId: `TISTU-2026-B2-${num4}`,
     program: "BASIC COMPUTER PROGRAM",
     institution: "Ta’ang Land Immigration Department",
     issueDate: "2026-12-01",

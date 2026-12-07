@@ -7,6 +7,22 @@ function getSecret(): string {
   return process.env.ADMIN_SESSION_SECRET || "local-dev-vericert-secret-change-in-prod";
 }
 
+export function signCertificateCode(code: string): string {
+  const normalized = code.trim().toUpperCase();
+  const hmac = crypto.createHmac("sha256", getSecret());
+  hmac.update(`cert:${normalized}`);
+  return hmac.digest("base64url").slice(0, 16);
+}
+
+export function verifyCertificateToken(code: string, token: string | null | undefined): boolean {
+  if (!token) return false;
+  const expected = signCertificateCode(code);
+  const tokenBuf = Buffer.from(token.trim(), "utf8");
+  const expectedBuf = Buffer.from(expected, "utf8");
+  if (tokenBuf.length !== expectedBuf.length) return false;
+  return crypto.timingSafeEqual(tokenBuf, expectedBuf);
+}
+
 export function getAdminPassword(): string {
   return process.env.ADMIN_PASSWORD || "admin123";
 }

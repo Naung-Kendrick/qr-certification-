@@ -1,33 +1,14 @@
 import { NextResponse } from "next/server";
 import { connection } from "next/server";
-import { listCertificates } from "@/lib/storage";
+import { isAdminAuthenticated } from "@/lib/auth";
 
-export async function GET(request: Request) {
+export async function GET() {
   await connection();
-  const { searchParams } = new URL(request.url);
-  const q = (searchParams.get("q") ?? "").trim().toLowerCase();
-
-  if (!q) {
-    return NextResponse.json({ results: [] });
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json(
+      { error: "Public student directory search is disabled for privacy." },
+      { status: 403 }
+    );
   }
-
-  const all = await listCertificates();
-  const matches = all
-    .filter(
-      (c) =>
-        c.code.toLowerCase().includes(q) ||
-        c.studentName.toLowerCase().includes(q) ||
-        c.studentId.toLowerCase().includes(q)
-    )
-    .slice(0, 8)
-    .map((c) => ({
-      code: c.code,
-      studentName: c.studentName,
-      studentId: c.studentId,
-      program: c.program,
-      approvalStatus: c.approvalStatus,
-      photoUrl: c.photoUrl,
-    }));
-
-  return NextResponse.json({ results: matches });
+  return NextResponse.json({ results: [] });
 }

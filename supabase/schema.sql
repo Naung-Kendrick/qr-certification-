@@ -18,14 +18,11 @@ create table if not exists public.certificates (
   updated_at timestamptz not null default now()
 );
 
--- Enable Row Level Security so only your server's Secret / service_role key can write
+-- Enable Row Level Security so ONLY the Next.js server (using the Secret / service_role key
+-- after validating the signed QR token) can read or write certificates.
 alter table public.certificates enable row level security;
 
 drop policy if exists "Public read certificates" on public.certificates;
-create policy "Public read certificates"
-  on public.certificates
-  for select
-  using (true);
 
 -- 2. Create a public storage bucket for student ID photos
 insert into storage.buckets (id, name, public)

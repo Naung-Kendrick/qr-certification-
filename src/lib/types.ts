@@ -39,6 +39,7 @@ export interface Certificate {
   evidenceImageUrl: string;
   createdAt: string;
   updatedAt: string;
+  verifyToken?: string;
 }
 
 export type CertificateInput = Omit<Certificate, "id" | "createdAt" | "updatedAt">;

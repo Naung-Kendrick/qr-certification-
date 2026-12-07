@@ -1,20 +1,33 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import {
-  ArrowLeft,
   BadgeCheck,
   CheckCircle2,
   Clock,
+  Lock,
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
+import {
+  isAdminAuthenticated,
+  signCertificateCode,
+  verifyCertificateToken,
+} from "@/lib/auth";
 import { getCertificateByCode } from "@/lib/storage";
 import { QrCodeDisplay } from "@/components/QrCodeDisplay";
 import { PrintButton } from "@/components/PrintButton";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { ApprovalStatus } from "@/lib/types";
+
+export const metadata: Metadata = {
+  title: "Certificate Verification — Ta’ang Land Immigration Department",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 const STATUS_META: Record<
   ApprovalStatus,
@@ -66,12 +79,37 @@ const COMPETENCE_ITEMS = [
 
 async function CertificateRecord({
   params,
+  searchParams,
 }: {
   params: Promise<{ code: string }>;
+  searchParams: Promise<{ t?: string }>;
 }) {
   await connection();
   const { code } = await params;
+  const { t } = await searchParams;
   const decodedCode = decodeURIComponent(code);
+
+  const hasValidToken = verifyCertificateToken(decodedCode, t);
+  const isAdmin = hasValidToken ? false : await isAdminAuthenticated();
+
+  if (!hasValidToken && !isAdmin) {
+    return (
+      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-amber-50 text-amber-700">
+          <Lock className="h-7 w-7" aria-hidden="true" />
+        </div>
+        <h1 className="font-display text-2xl font-semibold text-[#0B1F3A]">
+          Official QR Scan Required
+        </h1>
+        <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+          For student privacy and security, certificates can only be viewed by
+          scanning the official signed QR code printed on the certificate.
+          Manual URL changes or unsigned links are not permitted.
+        </p>
+      </div>
+    );
+  }
+
   const cert = await getCertificateByCode(decodedCode);
 
   if (!cert) {
@@ -84,28 +122,16 @@ async function CertificateRecord({
           Certificate Not Found
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          No credential matching code{" "}
-          <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-900">
-            {decodedCode}
-          </span>{" "}
-          exists in our verification registry. Check the code (e.g.{" "}
-          <code className="font-mono text-xs">CERT-2026-001</code>) or search by
-          student name.
+          This credential record does not exist in our verification registry.
+          Please scan the official QR code on the certificate again or contact
+          the issuing department.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
-          <Link
-            href="/"
-            className="btn-press inline-flex items-center gap-2 rounded-xl bg-[#0B1F3A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#132E54]"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Search Registry
-          </Link>
-        </div>
       </div>
     );
   }
 
   const meta = STATUS_META[cert.approvalStatus];
+  const signedToken = signCertificateCode(cert.code);
 
   return (
     <div className="space-y-5 print:space-y-0">
@@ -134,7 +160,7 @@ async function CertificateRecord({
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <CopyLinkButton code={cert.code} />
+          <CopyLinkButton code={cert.code} token={signedToken} />
           <PrintButton />
         </div>
       </section>
@@ -306,13 +332,13 @@ async function CertificateRecord({
                       className="aspect-[4/5] w-full object-cover"
                     />
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between rounded-md bg-[#FAF8F2] px-2 py-1">
-                    <span className="font-mono text-[11px] font-bold text-[#0B1F3A]">
+                  <div className="mt-1.5 flex items-center justify-between gap-1.5 rounded-md bg-[#FAF8F2] px-2 py-1">
+                    <span className="whitespace-nowrap font-mono text-[10px] font-bold tracking-tight text-[#0B1F3A]">
                       {cert.studentId || cert.code}
                     </span>
                     {cert.approvalStatus === "approved" && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                        <BadgeCheck className="h-3 w-3" aria-hidden="true" />
+                      <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9.5px] font-semibold whitespace-nowrap text-emerald-700 ring-1 ring-emerald-200">
+                        <BadgeCheck className="h-2.5 w-2.5" aria-hidden="true" />
                         Verified
                       </span>
                     )}
@@ -329,11 +355,8 @@ async function CertificateRecord({
               </div>
 
               {/* Framed Verification QR */}
-              <div className="print-cert-qr hidden flex-col items-center rounded-xl border border-[#C9A234]/50 bg-white/95 p-2 shadow-md ring-1 ring-[#0B1F3A]/10 md:flex print:flex">
-                <QrCodeDisplay code={cert.code} size={136} compact />
-                <span className="mt-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
-                  Scan to Verify
-                </span>
+              <div className="print-cert-qr hidden w-44 items-center justify-center rounded-xl border border-[#C9A234]/60 bg-white p-2 shadow-md ring-1 ring-[#0B1F3A]/10 sm:w-48 md:flex print:flex print:w-40">
+                <QrCodeDisplay code={cert.code} token={signedToken} size={148} compact />
               </div>
             </div>
 
@@ -448,8 +471,10 @@ async function CertificateRecord({
 
 export default function VerifyPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ code: string }>;
+  searchParams: Promise<{ t?: string }>;
 }) {
   return (
     <div className="print-page-wrapper min-h-screen bg-[#F1F5F9]">
@@ -464,7 +489,7 @@ export default function VerifyPage({
             </div>
           }
         >
-          <CertificateRecord params={params} />
+          <CertificateRecord params={params} searchParams={searchParams} />
         </Suspense>
       </main>
     </div>

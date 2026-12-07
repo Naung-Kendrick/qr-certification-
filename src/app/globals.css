@@ -116,7 +116,7 @@
     display: grid !important;
     grid-template-columns: 1fr 196px !important;
     gap: 24px !important;
-    align-items: stretch !important;
+    align-items: start !important;
     margin-top: 14px !important;
   }
 

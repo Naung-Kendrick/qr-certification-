@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { isAdminAuthenticated, signCertificateCode } from "@/lib/auth";
 import { createCertificate, listCertificates } from "@/lib/storage";
 import type { CertificateInput } from "@/lib/types";
 
@@ -9,7 +9,10 @@ export async function GET() {
   }
 
   try {
-    const certificates = await listCertificates();
+    const certificates = (await listCertificates()).map((c) => ({
+      ...c,
+      verifyToken: signCertificateCode(c.code),
+    }));
     return NextResponse.json({ certificates });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to list certificates";
@@ -48,7 +51,10 @@ export async function POST(request: Request) {
     };
 
     const certificate = await createCertificate(input);
-    return NextResponse.json({ certificate }, { status: 201 });
+    return NextResponse.json(
+      { certificate: { ...certificate, verifyToken: signCertificateCode(certificate.code) } },
+      { status: 201 }
+    );
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to create certificate";
     return NextResponse.json({ error: message }, { status: 400 });

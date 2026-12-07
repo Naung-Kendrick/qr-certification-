@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { isAdminAuthenticated, signCertificateCode } from "@/lib/auth";
 import {
   deleteCertificate,
   getCertificateById,
@@ -20,7 +20,12 @@ export async function GET(
   if (!certificate) {
     return NextResponse.json({ error: "Certificate not found" }, { status: 404 });
   }
-  return NextResponse.json({ certificate });
+  return NextResponse.json({
+    certificate: {
+      ...certificate,
+      verifyToken: signCertificateCode(certificate.code),
+    },
+  });
 }
 
 export async function PATCH(
@@ -35,7 +40,12 @@ export async function PATCH(
     const { id } = await context.params;
     const body = (await request.json()) as Partial<CertificateInput>;
     const updated = await updateCertificate(id, body);
-    return NextResponse.json({ certificate: updated });
+    return NextResponse.json({
+      certificate: {
+        ...updated,
+        verifyToken: signCertificateCode(updated.code),
+      },
+    });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to update certificate";
     return NextResponse.json({ error: message }, { status: 400 });

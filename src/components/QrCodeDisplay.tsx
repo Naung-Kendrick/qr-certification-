@@ -7,12 +7,14 @@ import { getPublicVerifyUrl } from "@/lib/publicUrl";
 
 interface QrCodeDisplayProps {
   code: string;
+  token?: string;
   size?: number;
   compact?: boolean;
 }
 
 export function QrCodeDisplay({
   code,
+  token,
   size = 180,
   compact = false,
 }: QrCodeDisplayProps) {
@@ -22,14 +24,14 @@ export function QrCodeDisplay({
     isLocalHost: boolean;
   }>({
     dataUrl: "",
-    verifyUrl: `/verify/${encodeURIComponent(code)}`,
+    verifyUrl: getPublicVerifyUrl(code, token),
     isLocalHost: false,
   });
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    const fullUrl = getPublicVerifyUrl(code);
+    const fullUrl = getPublicVerifyUrl(code, token);
     let localFlag = false;
     try {
       const parsed = new URL(fullUrl);
@@ -120,7 +122,7 @@ export function QrCodeDisplay({
     return () => {
       cancelled = true;
     };
-  }, [code]);
+  }, [code, token]);
 
   const { dataUrl, verifyUrl, isLocalHost } = qrState;
 

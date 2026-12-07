@@ -1,6 +1,10 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { isAdminAuthenticated, isUsingDefaultPassword } from "@/lib/auth";
+import {
+  isAdminAuthenticated,
+  isUsingDefaultPassword,
+  signCertificateCode,
+} from "@/lib/auth";
 import { listCertificates } from "@/lib/storage";
 import { AdminDashboard } from "@/components/AdminDashboard";
 
@@ -8,7 +12,11 @@ async function AdminLoader() {
   await connection();
   const authenticated = await isAdminAuthenticated();
   const isDefaultPassword = isUsingDefaultPassword();
-  const initialCertificates = authenticated ? await listCertificates() : [];
+  const rawCertificates = authenticated ? await listCertificates() : [];
+  const initialCertificates = rawCertificates.map((c) => ({
+    ...c,
+    verifyToken: signCertificateCode(c.code),
+  }));
 
   return (
     <AdminDashboard
