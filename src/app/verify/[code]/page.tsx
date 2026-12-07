@@ -64,91 +64,6 @@ const COMPETENCE_ITEMS = [
   "Basic Theoretical Concepts of IT",
 ];
 
-function GoldFoilSeal({ status }: { status: ApprovalStatus }) {
-  const statusColor =
-    status === "approved"
-      ? "#047857"
-      : status === "pending"
-      ? "#B45309"
-      : "#B91C1C";
-
-  // 24-point scalloped gold seal perimeter
-  const points = Array.from({ length: 48 })
-    .map((_, i) => {
-      const angle = (i * Math.PI) / 24;
-      const r = i % 2 === 0 ? 44 : 39.5;
-      const x = 48 + r * Math.cos(angle);
-      const y = 48 + r * Math.sin(angle);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
-
-  return (
-    <svg viewBox="0 0 96 96" className="h-[76px] w-[76px] shrink-0" aria-hidden="true">
-      <defs>
-        <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#F3DC8B" />
-          <stop offset="45%" stopColor="#C9A234" />
-          <stop offset="100%" stopColor="#8F6A14" />
-        </linearGradient>
-        <radialGradient id="sealInner" cx="40%" cy="35%" r="65%">
-          <stop offset="0%" stopColor="#FFFDF5" />
-          <stop offset="100%" stopColor="#F7ECC8" />
-        </radialGradient>
-      </defs>
-      <polygon points={points} fill="url(#goldFoil)" />
-      <circle cx="48" cy="48" r="34" fill="url(#sealInner)" stroke="#9A7418" strokeWidth="1.2" />
-      <circle
-        cx="48"
-        cy="48"
-        r="29.5"
-        fill="none"
-        stroke="#C5A03F"
-        strokeWidth="1"
-        strokeDasharray="2.5 2"
-      />
-      <text
-        x="48"
-        y="37"
-        textAnchor="middle"
-        fontSize="7"
-        fontWeight="700"
-        letterSpacing="1.2"
-        fill="#7C5C0E"
-        fontFamily="sans-serif"
-      >
-        OFFICIAL SEAL
-      </text>
-      <line x1="28" y1="42" x2="68" y2="42" stroke="#C5A03F" strokeWidth="0.8" />
-      <text
-        x="48"
-        y="53"
-        textAnchor="middle"
-        fontSize="8.5"
-        fontWeight="800"
-        letterSpacing="0.8"
-        fill={statusColor}
-        fontFamily="monospace"
-      >
-        {status.toUpperCase()}
-      </text>
-      <line x1="32" y1="58" x2="64" y2="58" stroke="#C5A03F" strokeWidth="0.8" />
-      <text
-        x="48"
-        y="66"
-        textAnchor="middle"
-        fontSize="6.2"
-        fontWeight="700"
-        letterSpacing="1"
-        fill="#7C5C0E"
-        fontFamily="sans-serif"
-      >
-        TLG REGISTRY
-      </text>
-    </svg>
-  );
-}
-
 async function CertificateRecord({
   params,
 }: {
@@ -467,10 +382,15 @@ async function CertificateRecord({
                 <span>hands-on experience.</span>
               </p>
 
-              {/* Gold Foil Seal & Authorized Signatory Row */}
+              {/* Official Department Seal & Authorized Signatory Row */}
               <div className="mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 sm:flex-row">
                 <div className="flex items-center gap-3.5">
-                  <GoldFoilSeal status={cert.approvalStatus} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/official-seal.png"
+                    alt="Official T.L.G (P.S.L.F) Department Seal"
+                    className="h-20 w-20 shrink-0 object-contain mix-blend-multiply sm:h-24 sm:w-24"
+                  />
                   <div className="text-left">
                     <div className="text-[10px] font-bold tracking-[0.16em] text-[#8B6914] uppercase">
                       Registry Record
