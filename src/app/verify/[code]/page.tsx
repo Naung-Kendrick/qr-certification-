@@ -407,11 +407,20 @@ async function CertificateRecord({
                 </div>
 
                 <div className="flex flex-col items-center sm:items-end">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/signature.png"
+                    alt="Signature of Tar Ru Jine"
+                    className="-mb-2 h-14 w-auto object-contain mix-blend-multiply"
+                  />
                   <div className="h-px w-52 bg-[#0B1F3A]/70" />
-                  <div className="mt-2 text-xs font-bold tracking-wide text-[#091B34] uppercase">
+                  <div className="mt-2 font-display text-sm font-bold tracking-wide text-[#091B34]">
+                    Tar Ru Jine
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-semibold tracking-wide text-slate-700 uppercase">
                     {cert.approvedBy || "Ta’ang Land Immigration Department"}
                   </div>
-                  <div className="mt-0.5 text-[11px] font-medium text-slate-500">
+                  <div className="mt-0.5 text-[10px] font-medium text-slate-500">
                     Authorized Signatory
                   </div>
                 </div>
