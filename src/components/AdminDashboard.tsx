@@ -23,7 +23,13 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import type { ApprovalStatus, Certificate, CertificateInput } from "@/lib/types";
+import {
+  RANK_OPTIONS,
+  type ApprovalStatus,
+  type Certificate,
+  type CertificateInput,
+  type CertificateRank,
+} from "@/lib/types";
 import { QrCodeDisplay } from "./QrCodeDisplay";
 import { StatusBadge } from "./StatusBadge";
 
@@ -34,6 +40,7 @@ const EMPTY_FORM: CertificateInput = {
   program: "INFORMATION TECHNOLOGY",
   institution: "Ta’ang Land Immigration Department",
   issueDate: new Date().toISOString().slice(0, 10),
+  rank: "",
   photoUrl: "/samples/student-1.svg",
   approvalStatus: "approved",
   approvedBy: "Ta’ang Land Immigration Department",
@@ -201,6 +208,7 @@ export function AdminDashboard({
       program: cert.program,
       institution: cert.institution,
       issueDate: cert.issueDate,
+      rank: cert.rank ?? "",
       photoUrl: cert.photoUrl,
       approvalStatus: cert.approvalStatus,
       approvedBy: cert.approvedBy,
@@ -779,6 +787,11 @@ export function AdminDashboard({
                           </div>
                           <div className="font-mono text-xs text-slate-500">
                             {cert.code} • {cert.studentId}
+                            {cert.rank && (
+                              <span className="ml-1.5 rounded bg-[#0B1F3A] px-1.5 py-0.5 text-[10px] font-bold text-[#F3DC8B]">
+                                {cert.rank}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </button>
@@ -886,8 +899,15 @@ export function AdminDashboard({
                             </button>
                           </td>
                           <td className="px-4 py-3">
-                            <div className="font-mono text-xs font-semibold text-slate-900">
-                              {cert.code}
+                            <div className="flex items-center gap-2">
+                              <span className="font-mono text-xs font-semibold text-slate-900">
+                                {cert.code}
+                              </span>
+                              {cert.rank && (
+                                <span className="rounded bg-[#0B1F3A] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#F3DC8B]">
+                                  Rank {cert.rank}
+                                </span>
+                              )}
                             </div>
                             <div className="max-w-xs truncate text-xs text-slate-600">
                               {cert.program}
@@ -1160,7 +1180,7 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label
                     htmlFor="field-student-name"
@@ -1181,6 +1201,32 @@ export function AdminDashboard({
                     }
                     className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900"
                   />
+                </div>
+                <div>
+                  <label
+                    htmlFor="field-rank"
+                    className="mb-1 block text-xs font-semibold text-slate-700"
+                  >
+                    Rank / Grade
+                  </label>
+                  <select
+                    id="field-rank"
+                    value={form.rank}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        rank: e.target.value as CertificateRank,
+                      }))
+                    }
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm font-semibold text-slate-900"
+                  >
+                    <option value="">— None —</option>
+                    {RANK_OPTIONS.map((r) => (
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label

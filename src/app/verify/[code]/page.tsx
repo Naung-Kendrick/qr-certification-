@@ -384,13 +384,26 @@ async function CertificateRecord({
                 ))}
               </ul>
 
-              <p className="mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#D4C7A1] bg-[#FAF6E8] px-4 py-1.5 text-xs font-medium text-slate-800 sm:text-sm print:mt-3 print:py-1 print:text-xs">
-                <span>The student has had a minimum of</span>
-                <strong className="font-semibold text-[#0B4384]">
-                  78 hours 45 minutes
-                </strong>
-                <span>hands-on experience.</span>
-              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 print:mt-3">
+                <p className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#D4C7A1] bg-[#FAF6E8] px-4 py-1.5 text-xs font-medium text-slate-800 sm:text-sm print:py-1 print:text-xs">
+                  <span>The student has had a minimum of</span>
+                  <strong className="font-semibold text-[#0B4384]">
+                    78 hours 45 minutes
+                  </strong>
+                  <span>hands-on experience.</span>
+                </p>
+
+                {cert.rank && (
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A234] bg-[#0B1F3A] px-4 py-1.5 text-xs font-semibold tracking-wider text-white shadow-2xs sm:text-sm print:py-1 print:text-xs">
+                    <span className="text-[11px] font-medium text-sky-200 uppercase">
+                      Rank
+                    </span>
+                    <span className="font-mono text-sm font-bold text-[#F3DC8B] sm:text-base">
+                      {cert.rank}
+                    </span>
+                  </div>
+                )}
+              </div>
 
               {/* Registry Record & Authorized Signatory Row */}
               <div className="print-cert-footer mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 pb-4 sm:flex-row sm:pb-2">

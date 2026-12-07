@@ -1,5 +1,27 @@
 export type ApprovalStatus = "approved" | "pending" | "revoked";
 
+export type CertificateRank =
+  | ""
+  | "A+"
+  | "A"
+  | "B+"
+  | "B"
+  | "C+"
+  | "C"
+  | "D+"
+  | "D";
+
+export const RANK_OPTIONS: Exclude<CertificateRank, "">[] = [
+  "A+",
+  "A",
+  "B+",
+  "B",
+  "C+",
+  "C",
+  "D+",
+  "D",
+];
+
 export interface Certificate {
   id: string;
   code: string;
@@ -8,6 +30,7 @@ export interface Certificate {
   program: string;
   institution: string;
   issueDate: string;
+  rank: CertificateRank;
   photoUrl: string;
   approvalStatus: ApprovalStatus;
   approvedBy: string;

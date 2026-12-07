@@ -7,6 +7,7 @@ create table if not exists public.certificates (
   program text not null,
   institution text not null default 'Ta’ang Land Immigration Department',
   issue_date text not null,
+  rank text not null default '',
   photo_url text not null default '',
   approval_status text not null default 'approved' check (approval_status in ('approved', 'pending', 'revoked')),
   approved_by text not null default '',

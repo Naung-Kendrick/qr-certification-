@@ -2,7 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { Certificate, CertificateInput } from "./types";
+import type { Certificate, CertificateInput, CertificateRank } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "certificates.json");
@@ -74,6 +74,7 @@ const SEED_CERTIFICATES: Certificate[] = STUDENT_NAMES.map((studentName, idx) =>
     program: "INFORMATION TECHNOLOGY",
     institution: "Ta’ang Land Immigration Department",
     issueDate: "2026-12-01",
+    rank: "",
     photoUrl: isMalePrefix ? "/samples/student-1.svg" : "/samples/student-2.svg",
     approvalStatus: "approved",
     approvedBy: "Ta’ang Land Immigration Department",
@@ -106,6 +107,7 @@ interface SupabaseRow {
   program: string;
   institution: string;
   issue_date: string;
+  rank?: string | null;
   photo_url: string;
   approval_status: Certificate["approvalStatus"];
   approved_by: string;
@@ -125,6 +127,7 @@ function mapRowToCertificate(row: SupabaseRow): Certificate {
     program: row.program,
     institution: row.institution,
     issueDate: row.issue_date,
+    rank: ((row.rank ?? "") as CertificateRank),
     photoUrl: row.photo_url,
     approvalStatus: row.approval_status,
     approvedBy: row.approved_by,
@@ -145,6 +148,7 @@ function mapCertificateToRow(cert: Certificate): SupabaseRow {
     program: cert.program,
     institution: cert.institution,
     issue_date: cert.issueDate,
+    rank: cert.rank ?? "",
     photo_url: cert.photoUrl,
     approval_status: cert.approvalStatus,
     approved_by: cert.approvedBy,
