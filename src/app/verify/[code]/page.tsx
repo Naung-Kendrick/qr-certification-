@@ -292,12 +292,12 @@ async function CertificateRecord({
           </div>
 
           {/* Mobile-First Order: Portrait first on phones; Right Column on md+ and print */}
-          <div className="print-cert-grid mt-6 grid items-stretch gap-7 md:mt-7 md:grid-cols-[1fr_204px] md:gap-9">
-            {/* Right Rail: Uniform-Width Portrait Card (with red stamp on photo corner) + QR Card */}
-            <div className="print-cert-aside order-first mx-auto flex w-[204px] flex-col items-center justify-between gap-4 md:order-last md:mx-0 print:w-[196px]">
+          <div className="print-cert-grid mt-6 grid items-start gap-7 md:mt-7 md:grid-cols-[1fr_214px] md:gap-9">
+            {/* Student Portrait (with stamped official seal on bottom-left corner) & QR Badge */}
+            <div className="print-cert-aside order-first flex flex-col items-center gap-4 md:order-last">
               {/* Ceremonial Matte Portrait Frame + Official Stamp */}
-              <div className="relative w-full">
-                <div className="overflow-hidden rounded-xl border border-[#C9A234]/60 bg-white p-2 shadow-sm ring-1 ring-[#0B1F3A]/10">
+              <div className="relative w-44 sm:w-48 print:w-40">
+                <div className="overflow-hidden rounded-xl border border-[#C9A234]/60 bg-white p-1.5 shadow-md ring-1 ring-[#0B1F3A]/10">
                   <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -306,7 +306,7 @@ async function CertificateRecord({
                       className="aspect-[4/5] w-full object-cover"
                     />
                   </div>
-                  <div className="mt-2 flex items-center justify-between rounded-md bg-[#FAF8F2] px-2 py-1">
+                  <div className="mt-1.5 flex items-center justify-between rounded-md bg-[#FAF8F2] px-2 py-1">
                     <span className="font-mono text-[11px] font-bold text-[#0B1F3A]">
                       {cert.studentId || cert.code}
                     </span>
@@ -319,102 +319,100 @@ async function CertificateRecord({
                   </div>
                 </div>
 
-                {/* Official Red Ink Stamp overlapping bottom-left of portrait photo (keeps ID strip readable) */}
+                {/* Official Red Ink Stamp overlapping bottom-left of portrait */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/official-seal.png"
                   alt="Official T.L.G (P.S.L.F) Department Seal"
-                  className="pointer-events-none absolute bottom-8 -left-11 z-20 h-24 w-24 select-none object-contain opacity-95 mix-blend-multiply sm:bottom-9 sm:-left-12 sm:h-26 sm:w-26 print:bottom-8 print:-left-10 print:h-22 print:w-22"
+                  className="pointer-events-none absolute -bottom-6 -left-10 z-20 h-24 w-24 select-none object-contain opacity-95 mix-blend-multiply sm:-bottom-7 sm:-left-12 sm:h-28 sm:w-28 print:-bottom-5 print:-left-9 print:h-24 print:w-24"
                 />
               </div>
 
-              {/* Framed Verification QR (Exact same width as Portrait Card) */}
-              <div className="print-cert-qr hidden w-full flex-col items-center rounded-xl border border-[#C9A234]/60 bg-white/95 p-2.5 shadow-sm ring-1 ring-[#0B1F3A]/10 md:flex print:flex">
-                <QrCodeDisplay code={cert.code} size={148} compact />
-                <span className="mt-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-500 uppercase">
+              {/* Framed Verification QR */}
+              <div className="print-cert-qr hidden flex-col items-center rounded-xl border border-[#C9A234]/50 bg-white/95 p-2 shadow-md ring-1 ring-[#0B1F3A]/10 md:flex print:flex">
+                <QrCodeDisplay code={cert.code} size={136} compact />
+                <span className="mt-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                   Scan to Verify
                 </span>
               </div>
             </div>
 
-            {/* Left Rail: Unified 540px Systematically Aligned Narrative & Footer */}
-            <div className="print-cert-body mx-auto flex w-full max-w-[540px] flex-col items-center justify-between text-center">
-              <div className="flex w-full flex-col items-center">
-                {/* Student Name Plate */}
-                <div className="w-full pb-2 print:pb-1">
-                  <h2 className="font-display text-2xl font-bold tracking-[0.04em] text-[#0B4384] uppercase sm:text-4xl print:text-3xl">
-                    {cert.studentName}
-                  </h2>
-                  <div className="mx-auto mt-2.5 flex items-center justify-center gap-2 print:mt-1.5">
-                    <span className="h-[1.5px] w-28 bg-gradient-to-r from-transparent to-[#0284C7] sm:w-40" />
-                    <span className="h-1.5 w-1.5 rotate-45 bg-[#C9A234]" />
-                    <span className="h-[1.5px] w-28 bg-gradient-to-l from-transparent to-[#0284C7] sm:w-40" />
-                  </div>
-                </div>
-
-                <p className="mt-3.5 max-w-[520px] text-balance text-sm leading-relaxed text-slate-700 sm:text-[15px] print:mt-2 print:text-[13px]">
-                  has satisfactorily completed a course in{" "}
-                  <strong className="font-semibold text-[#091B34] uppercase">
-                    {cert.program || "INFORMATION TECHNOLOGY"}
-                  </strong>{" "}
-                  organized and conducted by the{" "}
-                  <strong className="font-semibold text-[#091B34]">
-                    {cert.institution || "Ta’ang Land Immigration Department"}
-                  </strong>
-                  , and has demonstrated competence in the practical use of the
-                  computer software and applications listed below:
-                </p>
-
-                {/* Balanced 2 + 2 + 1 Centered Curriculum Card (Full 540px rail) */}
-                <ul className="print-cert-competencies mt-5 grid w-full gap-x-6 gap-y-2.5 rounded-xl border border-[#E2D9C0] bg-white/90 px-6 py-4 text-left text-sm font-medium text-slate-800 shadow-2xs sm:grid-cols-2 print:mt-3 print:gap-y-1.5 print:px-5 print:py-2.5 print:text-[13px]">
-                  {COMPETENCE_ITEMS.map((item, idx) => (
-                    <li
-                      key={item}
-                      className={`flex items-center gap-2.5 ${
-                        idx === COMPETENCE_ITEMS.length - 1
-                          ? "print-cert-competency-last sm:col-span-2 sm:justify-center sm:border-t sm:border-[#EFEAD8] sm:pt-2.5 print:border-t print:border-[#EFEAD8] print:pt-1.5"
-                          : ""
-                      }`}
-                    >
-                      <CheckCircle2
-                        className="h-4 w-4 shrink-0 text-[#0369A1]"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Unified Experience + Rank Bar (Matches exact width of Curriculum Card) */}
-                <div className="mt-4 flex w-full flex-col items-center justify-between gap-2 rounded-xl border border-[#D4C7A1] bg-gradient-to-r from-[#FAF6E8] via-[#FCF9EF] to-[#F4ECCF] px-5 py-2.5 shadow-2xs sm:flex-row print:mt-3 print:flex-row print:py-1.5">
-                  <p className="text-xs font-medium text-slate-800 sm:text-[13px] print:text-xs">
-                    Minimum of{" "}
-                    <strong className="font-semibold text-[#0B4384]">
-                      78 hours 45 minutes
-                    </strong>{" "}
-                    hands-on experience
-                  </p>
-
-                  {cert.rank && (
-                    <div className="flex shrink-0 items-center gap-2 sm:border-l sm:border-[#D4C7A1] sm:pl-4 print:border-l print:border-[#D4C7A1] print:pl-4">
-                      <span className="text-[11px] font-bold tracking-[0.14em] text-[#8B6914] uppercase">
-                        Rank
-                      </span>
-                      <span className="font-display text-base font-bold text-[#0B4384] print:text-sm">
-                        {cert.rank}
-                      </span>
-                    </div>
-                  )}
+            {/* Center Narrative */}
+            <div className="print-cert-body flex flex-col items-center text-center">
+              {/* Student Name Plate */}
+              <div className="w-full max-w-xl pb-2 print:pb-1">
+                <h2 className="font-display text-2xl font-bold tracking-[0.04em] text-[#0B4384] uppercase sm:text-4xl print:text-3xl">
+                  {cert.studentName}
+                </h2>
+                <div className="mx-auto mt-2.5 flex items-center justify-center gap-2 print:mt-1.5">
+                  <span className="h-[1.5px] w-24 bg-gradient-to-r from-transparent to-[#0284C7] sm:w-36" />
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#C9A234]" />
+                  <span className="h-[1.5px] w-24 bg-gradient-to-l from-transparent to-[#0284C7] sm:w-36" />
                 </div>
               </div>
 
-              {/* Registry Record & Authorized Signatory Row (Bottom-baseline aligned across 540px rail) */}
-              <div className="print-cert-footer mt-7 flex w-full flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-5 sm:flex-row sm:items-end print:mt-4 print:pt-3">
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-[15px] print:mt-2 print:text-[13px]">
+                has satisfactorily completed a course in{" "}
+                <strong className="font-semibold text-[#091B34] uppercase">
+                  {cert.program || "INFORMATION TECHNOLOGY"}
+                </strong>{" "}
+                organized and conducted by the{" "}
+                <strong className="font-semibold text-[#091B34]">
+                  {cert.institution || "Ta’ang Land Immigration Department"}
+                </strong>
+                , and has demonstrated competence in the practical use of the
+                computer software and applications listed below:
+              </p>
+
+              {/* Balanced 2 + 2 + 1 Centered Curriculum Card */}
+              <ul className="print-cert-competencies mt-5 grid w-full max-w-lg gap-x-5 gap-y-2.5 rounded-xl border border-[#E2D9C0] bg-white/85 px-5 py-4 text-left text-sm font-medium text-slate-800 shadow-2xs sm:grid-cols-2 print:mt-3 print:gap-y-1.5 print:px-4 print:py-2.5 print:text-[13px]">
+                {COMPETENCE_ITEMS.map((item, idx) => (
+                  <li
+                    key={item}
+                    className={`flex items-center gap-2 ${
+                      idx === COMPETENCE_ITEMS.length - 1
+                        ? "print-cert-competency-last sm:col-span-2 sm:justify-center sm:border-t sm:border-[#EFEAD8] sm:pt-2.5 print:border-t print:border-[#EFEAD8] print:pt-1.5"
+                        : ""
+                    }`}
+                  >
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0 text-[#0369A1]"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 print:mt-3">
+                <p className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#D4C7A1] bg-[#FAF6E8] px-4 py-1.5 text-xs font-medium text-slate-800 sm:text-sm print:py-1 print:text-xs">
+                  <span>The student has had a minimum of</span>
+                  <strong className="font-semibold text-[#0B4384]">
+                    69 hours 45 minutes
+                  </strong>
+                  <span>hands-on experience.</span>
+                </p>
+
+                {cert.rank && (
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A234] bg-gradient-to-r from-[#FAF6E8] to-[#F4ECCF] px-4 py-1.5 text-xs font-semibold tracking-wider shadow-2xs sm:text-sm print:py-1 print:text-xs">
+                    <span className="text-[11px] font-bold tracking-[0.14em] text-[#8B6914] uppercase">
+                      Rank
+                    </span>
+                    <span className="h-3 w-px bg-[#D4C7A1]" aria-hidden="true" />
+                    <span className="font-display text-sm font-bold text-[#0B4384] sm:text-base">
+                      {cert.rank}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Registry Record & Authorized Signatory Row */}
+              <div className="print-cert-footer mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 pb-4 sm:flex-row sm:pb-2">
                 <div className="text-center sm:text-left">
                   <div className="text-[10px] font-bold tracking-[0.16em] text-[#8B6914] uppercase">
                     Registry Record
                   </div>
-                  <div className="mt-0.5 font-mono text-xs font-bold text-[#091B34]">
+                  <div className="font-mono text-xs font-bold text-[#091B34]">
                     {cert.code}
                   </div>
                   <div className="mt-0.5 text-[11px] text-slate-600">
@@ -427,13 +425,13 @@ async function CertificateRecord({
                   <img
                     src="/signature.png"
                     alt="Signature of Tar Ru Jine"
-                    className="-mb-2 h-14 w-auto object-contain print:h-12"
+                    className="-mb-2 h-14 w-auto object-contain"
                   />
                   <div className="h-px w-52 bg-[#0B1F3A]/70" />
-                  <div className="mt-1.5 font-display text-sm font-bold tracking-wide text-[#091B34]">
+                  <div className="mt-2 font-display text-sm font-bold tracking-wide text-[#091B34]">
                     Tar Ru Jine
                   </div>
-                  <div className="mt-0.5 text-[10px] font-semibold tracking-wide text-slate-700 uppercase">
+                  <div className="mt-0.5 text-[11px] font-semibold tracking-wide text-slate-700 uppercase">
                     {cert.approvedBy || "Ta’ang Land Immigration Department"}
                   </div>
                   <div className="mt-0.5 text-[10px] font-medium text-slate-500">
