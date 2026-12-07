@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
+  --font-heading: var(--font-heading), system-ui, sans-serif;
   --font-display: var(--font-display), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 :root {
-  --brand-navy: #0b1f3a;
-  --brand-navy-hover: #132e54;
-  --brand-blue: #0369a1;
-  --brand-gold: #b4922b;
-  --surface-canvas: #f1f5f9;
+  --brand-midnight: #021024;
+  --brand-navy: #052659;
+  --brand-royal: #1e3a8a;
+  --brand-gold: #d4af37;
+  --surface-canvas: #f0f4f9;
+  --surface-dark: #090e1a;
+  --surface-dark-card: #0e1627;
   --surface-card: #ffffff;
   --border-subtle: #e2e8f0;
   --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
@@ -19,7 +22,7 @@
 
 /* Consistent accessible focus indicator across all interactive controls */
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--brand-blue);
+  outline: 2px solid var(--brand-royal);
   outline-offset: 2px;
 }
 
@@ -116,7 +119,7 @@
     display: grid !important;
     grid-template-columns: 1fr 196px !important;
     gap: 24px !important;
-    align-items: start !important;
+    align-items: stretch !important;
     margin-top: 14px !important;
   }
 

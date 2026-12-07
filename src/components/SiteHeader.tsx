@@ -1,29 +1,27 @@
 import Link from "next/link";
-import { Search, UserCog } from "lucide-react";
+import { UserCog } from "lucide-react";
 
 interface SiteHeaderProps {
   active?: "lookup" | "verify" | "admin";
 }
 
 export function SiteHeader({ active = "lookup" }: SiteHeaderProps) {
-  // On the public QR verification page (/verify/[code]), show a clean,
-  // full-width official department header without Verify Lookup / Admin Portal buttons.
+  // Public QR verification page (/verify/[code]): full-width dark midnight-navy & gold official header
   if (active === "verify") {
     return (
-      <header className="no-print border-b border-slate-200 bg-white">
-        <div className="h-1 w-full bg-gradient-to-r from-[#0B1F3A] via-[#C9A234] to-[#0B1F3A]" />
+      <header className="no-print border-b-2 border-[#D4AF37]/80 bg-gradient-to-r from-[#021024] via-[#052659] to-[#021024] text-white shadow-sm">
         <div className="mx-auto flex max-w-5xl items-center justify-center gap-3 px-4 py-3.5 sm:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/iLovePDF2-bg-removed.png"
             alt="Ta’ang Land Immigration Department emblem"
-            className="h-10 w-auto shrink-0 object-contain sm:h-11"
+            className="h-10 w-auto shrink-0 object-contain drop-shadow-xs sm:h-11"
           />
           <div className="min-w-0 leading-tight">
-            <div className="text-sm font-bold tracking-tight text-[#0B1F3A] sm:text-base">
+            <div className="font-heading text-sm font-bold tracking-wide text-white uppercase sm:text-base">
               Ta’ang Land Immigration Department
             </div>
-            <div className="text-[11px] font-medium tracking-wide text-slate-500 sm:text-xs">
+            <div className="mt-0.5 text-[10px] font-semibold tracking-[0.2em] text-[#D4AF37] uppercase sm:text-[11px]">
               Official Credential Registry
             </div>
           </div>
@@ -33,20 +31,20 @@ export function SiteHeader({ active = "lookup" }: SiteHeaderProps) {
   }
 
   return (
-    <header className="no-print border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-lg sm:gap-3">
+    <header className="no-print border-b-2 border-[#D4AF37]/80 bg-gradient-to-r from-[#021024] via-[#052659] to-[#021024] text-white shadow-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+        <Link href="/" className="flex min-w-0 items-center gap-3 rounded-lg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/iLovePDF2-bg-removed.png"
             alt="Ta’ang Land Immigration Department emblem"
-            className="h-9 w-auto shrink-0 object-contain"
+            className="h-10 w-auto shrink-0 object-contain"
           />
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-sm font-bold tracking-tight text-[#0B1F3A]">
+            <div className="truncate font-heading text-sm font-bold tracking-wide text-white uppercase sm:text-[15px]">
               Ta’ang Land Immigration Department
             </div>
-            <div className="truncate text-[11px] font-medium text-slate-500">
+            <div className="truncate text-[10px] font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
               Official Credential Registry
             </div>
           </div>
@@ -57,26 +55,15 @@ export function SiteHeader({ active = "lookup" }: SiteHeaderProps) {
           className="flex shrink-0 items-center gap-2"
         >
           <Link
-            href="/"
-            className={`btn-press hidden items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold whitespace-nowrap sm:inline-flex ${
-              active === "lookup"
-                ? "bg-slate-100 text-[#0B1F3A]"
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-            }`}
-          >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Verify Lookup</span>
-          </Link>
-          <Link
             href="/admin"
-            className={`btn-press inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold whitespace-nowrap ${
+            className={`btn-press inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 font-heading text-xs font-semibold whitespace-nowrap ${
               active === "admin"
-                ? "border-[#0B1F3A] bg-[#0B1F3A] text-white"
-                : "border-slate-200 bg-white text-[#0B1F3A] hover:bg-slate-50"
+                ? "border-[#D4AF37] bg-[#D4AF37] text-[#021024]"
+                : "border-[#D4AF37]/60 bg-[#0E1627]/70 text-white hover:border-[#D4AF37] hover:bg-[#0E1627]"
             }`}
           >
-            <UserCog className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Admin</span>
+            <UserCog className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+            <span>Admin Portal</span>
           </Link>
         </nav>
       </div>

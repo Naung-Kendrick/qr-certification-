@@ -382,8 +382,8 @@ export function AdminDashboard({
 
   if (!authenticated) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F1F5F9] px-4">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#021024] via-[#09152B] to-[#052659] px-4">
+        <div className="w-full max-w-md rounded-2xl border border-[#D4AF37]/30 bg-white p-8 shadow-2xl">
           <div className="mb-6 flex flex-col items-center text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -463,7 +463,7 @@ export function AdminDashboard({
             <button
               type="submit"
               disabled={loggingIn}
-              className="btn-press w-full rounded-xl bg-[#0B1F3A] py-2.5 text-sm font-semibold text-white hover:bg-[#132E54] disabled:opacity-60"
+              className="btn-press w-full rounded-xl bg-[#052659] py-2.5 font-heading text-sm font-semibold text-white hover:bg-[#1E3A8A] disabled:opacity-60"
             >
               {loggingIn ? "Signing in..." : "Sign In to Admin Portal"}
             </button>
@@ -483,10 +483,10 @@ export function AdminDashboard({
   }
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9]">
-      {/* Consistent Institutional Header */}
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-[#F0F4F9]">
+      {/* Official Midnight-Navy & Gold Admin Header matching taanglandimmigration.org */}
+      <header className="border-b-2 border-[#D4AF37]/80 bg-gradient-to-r from-[#021024] via-[#052659] to-[#021024] text-white shadow-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <Link href="/" className="flex items-center gap-3 rounded-lg">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -495,10 +495,10 @@ export function AdminDashboard({
               className="h-9 w-auto shrink-0 object-contain"
             />
             <div className="leading-tight">
-              <div className="text-sm font-bold text-[#0B1F3A]">
+              <div className="font-heading text-sm font-bold tracking-wide text-white uppercase">
                 Ta’ang Land Immigration — Admin
               </div>
-              <div className="text-[11px] font-medium text-slate-500">
+              <div className="text-[10px] font-semibold tracking-[0.16em] text-[#D4AF37] uppercase">
                 Certificate &amp; Photo Management
               </div>
             </div>
@@ -507,16 +507,16 @@ export function AdminDashboard({
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="btn-press rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="btn-press rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-white/15"
             >
-              Verify Lookup
+              Portal Home
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="btn-press inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="btn-press inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/60 bg-[#0E1627]/70 px-3 py-2 text-xs font-semibold text-white hover:border-[#D4AF37] hover:bg-[#0E1627]"
             >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <LogOut className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
               <span>Sign Out</span>
             </button>
           </div>
@@ -537,7 +537,7 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={openCreate}
-            className="btn-press inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#0B1F3A] px-4 py-2.5 text-sm font-semibold text-white shadow-2xs hover:bg-[#132E54]"
+            className="btn-press inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#052659] px-4 py-2.5 font-heading text-sm font-semibold text-white shadow-2xs hover:bg-[#1E3A8A]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Issue Certificate</span>

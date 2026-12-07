@@ -189,19 +189,19 @@ async function CertificateRecord({
         >
           <defs>
             <linearGradient id="tlNavy" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#07172E" />
-              <stop offset="55%" stopColor="#0E3368" />
-              <stop offset="100%" stopColor="#0284C7" />
+              <stop offset="0%" stopColor="#021024" />
+              <stop offset="55%" stopColor="#052659" />
+              <stop offset="100%" stopColor="#1E3A8A" />
             </linearGradient>
           </defs>
           <polygon points="0,0 242,0 0,192" fill="url(#tlNavy)" />
-          <polygon points="0,0 168,0 0,134" fill="#07172E" fillOpacity="0.5" />
+          <polygon points="0,0 168,0 0,134" fill="#021024" fillOpacity="0.55" />
           <line
             x1="242"
             y1="0"
             x2="0"
             y2="192"
-            stroke="#C9A234"
+            stroke="#D4AF37"
             strokeWidth="3"
           />
           <line
@@ -224,19 +224,19 @@ async function CertificateRecord({
         >
           <defs>
             <linearGradient id="brNavy" x1="1" y1="1" x2="0" y2="0">
-              <stop offset="0%" stopColor="#07172E" />
-              <stop offset="55%" stopColor="#0E3368" />
-              <stop offset="100%" stopColor="#0284C7" />
+              <stop offset="0%" stopColor="#021024" />
+              <stop offset="55%" stopColor="#052659" />
+              <stop offset="100%" stopColor="#1E3A8A" />
             </linearGradient>
           </defs>
           <polygon points="260,220 18,220 260,28" fill="url(#brNavy)" />
-          <polygon points="260,220 92,220 260,86" fill="#07172E" fillOpacity="0.5" />
+          <polygon points="260,220 92,220 260,86" fill="#021024" fillOpacity="0.55" />
           <line
             x1="18"
             y1="220"
             x2="260"
             y2="28"
-            stroke="#C9A234"
+            stroke="#D4AF37"
             strokeWidth="3"
           />
           <line
@@ -477,7 +477,7 @@ export default function VerifyPage({
   searchParams: Promise<{ t?: string }>;
 }) {
   return (
-    <div className="print-page-wrapper min-h-screen bg-[#F1F5F9]">
+    <div className="print-page-wrapper min-h-screen bg-[#F0F4F9]">
       <SiteHeader active="verify" />
 
       <main className="print-main mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-9">

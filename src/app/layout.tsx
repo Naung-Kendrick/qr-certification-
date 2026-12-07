@@ -1,29 +1,35 @@
 import type { Metadata } from "next";
-import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Montserrat, Open_Sans, Tinos, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  variable: "--font-display",
+const montserrat = Montserrat({
+  variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const jakartaSans = Plus_Jakarta_Sans({
+const openSans = Open_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
+const tinos = Tinos({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "VeriCert — QR Certificate & Credential Verification",
+  title: "Ta'ang Land Immigration | Official Certificate Registry",
   description:
-    "Instant QR certificate verification displaying student portrait, credential details, and official approval evidence.",
+    "Official QR certificate verification portal of the Ta’ang Land Immigration Department.",
   icons: {
     icon: "/iLovePDF2-bg-removed.png",
   },
@@ -33,9 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${jakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${openSans.variable} ${tinos.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-emerald-100 selection:text-emerald-950">
+      <body className="min-h-full flex flex-col bg-[#F0F4F9] text-[#090E1A] font-sans selection:bg-[#052659]/15 selection:text-[#021024]">
         {children}
       </body>
     </html>
