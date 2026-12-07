@@ -393,7 +393,7 @@ async function CertificateRecord({
               </p>
 
               {/* Registry Record & Authorized Signatory Row */}
-              <div className="mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 sm:flex-row">
+              <div className="mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 pb-4 sm:flex-row sm:pb-2">
                 <div className="text-center sm:text-left">
                   <div className="text-[10px] font-bold tracking-[0.16em] text-[#8B6914] uppercase">
                     Registry Record
@@ -406,12 +406,12 @@ async function CertificateRecord({
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center sm:items-end">
+                <div className="flex flex-col items-center text-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/signature.png"
                     alt="Signature of Tar Ru Jine"
-                    className="-mb-2 h-14 w-auto object-contain mix-blend-multiply"
+                    className="-mb-2 h-14 w-auto object-contain"
                   />
                   <div className="h-px w-52 bg-[#0B1F3A]/70" />
                   <div className="mt-2 font-display text-sm font-bold tracking-wide text-[#091B34]">
