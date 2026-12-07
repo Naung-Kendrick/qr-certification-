@@ -71,7 +71,7 @@ const SEED_CERTIFICATES: Certificate[] = STUDENT_NAMES.map((studentName, idx) =>
     code: `CERT-2026-${num}`,
     studentName,
     studentId: `STU-2026-${num}`,
-    program: "INFORMATION TECHNOLOGY",
+    program: "BASIC COMPUTER PROGRAM",
     institution: "Ta’ang Land Immigration Department",
     issueDate: "2026-12-01",
     rank: "",
@@ -80,7 +80,7 @@ const SEED_CERTIFICATES: Certificate[] = STUDENT_NAMES.map((studentName, idx) =>
     approvedBy: "Ta’ang Land Immigration Department",
     approvedAt: "2026-12-01",
     evidenceNote:
-      "Has satisfactorily completed a course in INFORMATION TECHNOLOGY organized and conducted by the Ta’ang Land Immigration Department, and has demonstrated competence in the practical use of the computer software and applications listed below: Windows 11, Microsoft Word 2021, Microsoft Excel 2021, Microsoft PowerPoint 2021, Basic Theoretical Concepts of IT. The student has had a minimum of 69 hours 45 minutes hands-on experience.",
+      "Has satisfactorily completed a course in BASIC COMPUTER PROGRAM, organized and conducted by the Ta’ang Land Immigration Department, and has demonstrated competence in the practical use of the following computer software and applications: Windows 11, Microsoft Word 2021, Microsoft Excel 2021, Microsoft PowerPoint 2021, Basic Theoretical Concepts of Information Technology. The student has completed a minimum of 69 hours and 45 minutes of practical, hands-on training.",
     evidenceImageUrl: "/samples/evidence-seal.svg",
     createdAt: timestamp,
     updatedAt: timestamp,

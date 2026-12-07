@@ -61,7 +61,7 @@ const COMPETENCE_ITEMS = [
   "Microsoft Word 2021",
   "Microsoft Excel 2021",
   "Microsoft PowerPoint 2021",
-  "Basic Theoretical Concepts of IT",
+  "Basic Theoretical Concepts of Information Technology",
 ];
 
 async function CertificateRecord({
@@ -354,14 +354,14 @@ async function CertificateRecord({
               <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-[15px] print:mt-2 print:text-[13px]">
                 has satisfactorily completed a course in{" "}
                 <strong className="font-semibold text-[#091B34] uppercase">
-                  {cert.program || "INFORMATION TECHNOLOGY"}
-                </strong>{" "}
-                organized and conducted by the{" "}
+                  {cert.program || "BASIC COMPUTER PROGRAM"}
+                </strong>
+                , organized and conducted by the{" "}
                 <strong className="font-semibold text-[#091B34]">
                   {cert.institution || "Ta’ang Land Immigration Department"}
                 </strong>
                 , and has demonstrated competence in the practical use of the
-                computer software and applications listed below:
+                following computer software and applications:
               </p>
 
               {/* Balanced 2 + 2 + 1 Centered Curriculum Card */}
@@ -369,11 +369,10 @@ async function CertificateRecord({
                 {COMPETENCE_ITEMS.map((item, idx) => (
                   <li
                     key={item}
-                    className={`flex items-center gap-2 ${
-                      idx === COMPETENCE_ITEMS.length - 1
-                        ? "print-cert-competency-last sm:col-span-2 sm:justify-center sm:border-t sm:border-[#EFEAD8] sm:pt-2.5 print:border-t print:border-[#EFEAD8] print:pt-1.5"
-                        : ""
-                    }`}
+                    className={`flex items-center gap-2 ${idx === COMPETENCE_ITEMS.length - 1
+                      ? "print-cert-competency-last sm:col-span-2 sm:justify-center sm:border-t sm:border-[#EFEAD8] sm:pt-2.5 print:border-t print:border-[#EFEAD8] print:pt-1.5"
+                      : ""
+                      }`}
                   >
                     <CheckCircle2
                       className="h-4 w-4 shrink-0 text-[#0369A1]"
@@ -386,11 +385,11 @@ async function CertificateRecord({
 
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 print:mt-3">
                 <p className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#D4C7A1] bg-[#FAF6E8] px-4 py-1.5 text-xs font-medium text-slate-800 sm:text-sm print:py-1 print:text-xs">
-                  <span>The student has had a minimum of</span>
+                  <span>The student has completed a minimum of</span>
                   <strong className="font-semibold text-[#0B4384]">
-                    69 hours 45 minutes
+                    69 hours and 45 minutes
                   </strong>
-                  <span>hands-on experience.</span>
+                  <span>of practical, hands-on training.</span>
                 </p>
 
                 {cert.rank && (
