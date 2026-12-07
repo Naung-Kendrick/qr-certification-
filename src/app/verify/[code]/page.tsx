@@ -108,7 +108,7 @@ async function CertificateRecord({
   const meta = STATUS_META[cert.approvalStatus];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 print:space-y-0">
       {/* Verification Trust Bar */}
       <section
         aria-label="Verification status"
@@ -267,22 +267,22 @@ async function CertificateRecord({
         />
 
         {/* Certificate Content */}
-        <div className="relative z-10 px-6 py-8 sm:px-14 sm:py-11">
+        <div className="print-cert-inner relative z-10 px-6 py-8 sm:px-14 sm:py-11">
           {/* Crest & Ceremonial Heading */}
           <div className="flex flex-col items-center text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/iLovePDF2-bg-removed.png"
               alt="Ta’ang Land Immigration Department emblem"
-              className="h-18 w-auto drop-shadow-xs sm:h-24"
+              className="h-18 w-auto drop-shadow-xs sm:h-24 print:h-16"
             />
-            <div className="mt-2.5 text-[11px] font-bold tracking-[0.24em] text-[#8B6914] uppercase">
+            <div className="mt-2.5 text-[11px] font-bold tracking-[0.24em] text-[#8B6914] uppercase print:mt-1.5">
               {cert.institution || "Ta’ang Land Immigration Department"}
             </div>
-            <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-[0.04em] text-[#091B34] sm:text-5xl">
+            <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-[0.04em] text-[#091B34] sm:text-5xl print:mt-1 print:text-4xl">
               Certificate of Competence
             </h1>
-            <div className="mt-3 flex items-center gap-3">
+            <div className="mt-3 flex items-center gap-3 print:mt-1.5">
               <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#C9A234] sm:w-14" />
               <span className="text-[11px] font-semibold tracking-[0.18em] text-slate-500 uppercase sm:text-xs">
                 This is to certify that
@@ -291,12 +291,12 @@ async function CertificateRecord({
             </div>
           </div>
 
-          {/* Mobile-First Order: Portrait first on phones; Right Column on md+ */}
-          <div className="mt-6 grid items-start gap-7 md:mt-7 md:grid-cols-[1fr_214px] md:gap-9">
+          {/* Mobile-First Order: Portrait first on phones; Right Column on md+ and print */}
+          <div className="print-cert-grid mt-6 grid items-start gap-7 md:mt-7 md:grid-cols-[1fr_214px] md:gap-9">
             {/* Student Portrait (with stamped official seal on bottom-left corner) & QR Badge */}
-            <div className="order-first flex flex-col items-center gap-4 md:order-last">
+            <div className="print-cert-aside order-first flex flex-col items-center gap-4 md:order-last">
               {/* Ceremonial Matte Portrait Frame + Official Stamp */}
-              <div className="relative w-44 sm:w-48">
+              <div className="relative w-44 sm:w-48 print:w-40">
                 <div className="overflow-hidden rounded-xl border border-[#C9A234]/60 bg-white p-1.5 shadow-md ring-1 ring-[#0B1F3A]/10">
                   <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -324,13 +324,13 @@ async function CertificateRecord({
                 <img
                   src="/official-seal.png"
                   alt="Official T.L.G (P.S.L.F) Department Seal"
-                  className="pointer-events-none absolute -bottom-6 -left-10 z-20 h-24 w-24 select-none object-contain opacity-95 mix-blend-multiply sm:-bottom-7 sm:-left-12 sm:h-28 sm:w-28"
+                  className="pointer-events-none absolute -bottom-6 -left-10 z-20 h-24 w-24 select-none object-contain opacity-95 mix-blend-multiply sm:-bottom-7 sm:-left-12 sm:h-28 sm:w-28 print:-bottom-5 print:-left-9 print:h-24 print:w-24"
                 />
               </div>
 
               {/* Framed Verification QR */}
-              <div className="hidden flex-col items-center rounded-xl border border-[#C9A234]/50 bg-white/95 p-2 shadow-md ring-1 ring-[#0B1F3A]/10 md:flex print:flex">
-                <QrCodeDisplay code={cert.code} size={146} compact />
+              <div className="print-cert-qr hidden flex-col items-center rounded-xl border border-[#C9A234]/50 bg-white/95 p-2 shadow-md ring-1 ring-[#0B1F3A]/10 md:flex print:flex">
+                <QrCodeDisplay code={cert.code} size={136} compact />
                 <span className="mt-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                   Scan to Verify
                 </span>
@@ -338,20 +338,20 @@ async function CertificateRecord({
             </div>
 
             {/* Center Narrative */}
-            <div className="flex flex-col items-center text-center">
+            <div className="print-cert-body flex flex-col items-center text-center">
               {/* Student Name Plate */}
-              <div className="w-full max-w-xl pb-2">
-                <h2 className="font-display text-2xl font-bold tracking-[0.04em] text-[#0B4384] uppercase sm:text-4xl">
+              <div className="w-full max-w-xl pb-2 print:pb-1">
+                <h2 className="font-display text-2xl font-bold tracking-[0.04em] text-[#0B4384] uppercase sm:text-4xl print:text-3xl">
                   {cert.studentName}
                 </h2>
-                <div className="mx-auto mt-2.5 flex items-center justify-center gap-2">
+                <div className="mx-auto mt-2.5 flex items-center justify-center gap-2 print:mt-1.5">
                   <span className="h-[1.5px] w-24 bg-gradient-to-r from-transparent to-[#0284C7] sm:w-36" />
                   <span className="h-1.5 w-1.5 rotate-45 bg-[#C9A234]" />
                   <span className="h-[1.5px] w-24 bg-gradient-to-l from-transparent to-[#0284C7] sm:w-36" />
                 </div>
               </div>
 
-              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-[15px] print:mt-2 print:text-[13px]">
                 has satisfactorily completed a course in{" "}
                 <strong className="font-semibold text-[#091B34] uppercase">
                   {cert.program || "INFORMATION TECHNOLOGY"}
@@ -365,13 +365,13 @@ async function CertificateRecord({
               </p>
 
               {/* Balanced 2 + 2 + 1 Centered Curriculum Card */}
-              <ul className="mt-5 grid w-full max-w-lg gap-x-5 gap-y-2.5 rounded-xl border border-[#E2D9C0] bg-white/85 px-5 py-4 text-left text-sm font-medium text-slate-800 shadow-2xs sm:grid-cols-2">
+              <ul className="print-cert-competencies mt-5 grid w-full max-w-lg gap-x-5 gap-y-2.5 rounded-xl border border-[#E2D9C0] bg-white/85 px-5 py-4 text-left text-sm font-medium text-slate-800 shadow-2xs sm:grid-cols-2 print:mt-3 print:gap-y-1.5 print:px-4 print:py-2.5 print:text-[13px]">
                 {COMPETENCE_ITEMS.map((item, idx) => (
                   <li
                     key={item}
                     className={`flex items-center gap-2 ${
                       idx === COMPETENCE_ITEMS.length - 1
-                        ? "sm:col-span-2 sm:justify-center sm:border-t sm:border-[#EFEAD8] sm:pt-2.5"
+                        ? "print-cert-competency-last sm:col-span-2 sm:justify-center sm:border-t sm:border-[#EFEAD8] sm:pt-2.5 print:border-t print:border-[#EFEAD8] print:pt-1.5"
                         : ""
                     }`}
                   >
@@ -384,7 +384,7 @@ async function CertificateRecord({
                 ))}
               </ul>
 
-              <p className="mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#D4C7A1] bg-[#FAF6E8] px-4 py-1.5 text-xs font-medium text-slate-800 sm:text-sm">
+              <p className="mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#D4C7A1] bg-[#FAF6E8] px-4 py-1.5 text-xs font-medium text-slate-800 sm:text-sm print:mt-3 print:py-1 print:text-xs">
                 <span>The student has had a minimum of</span>
                 <strong className="font-semibold text-[#0B4384]">
                   78 hours 45 minutes
@@ -393,7 +393,7 @@ async function CertificateRecord({
               </p>
 
               {/* Registry Record & Authorized Signatory Row */}
-              <div className="mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 pb-4 sm:flex-row sm:pb-2">
+              <div className="print-cert-footer mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 pb-4 sm:flex-row sm:pb-2">
                 <div className="text-center sm:text-left">
                   <div className="text-[10px] font-bold tracking-[0.16em] text-[#8B6914] uppercase">
                     Registry Record
@@ -439,10 +439,10 @@ export default function VerifyPage({
   params: Promise<{ code: string }>;
 }) {
   return (
-    <div className="min-h-screen bg-[#F1F5F9]">
+    <div className="print-page-wrapper min-h-screen bg-[#F1F5F9]">
       <SiteHeader active="verify" />
 
-      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-9">
+      <main className="print-main mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-9">
         <Suspense
           fallback={
             <div className="space-y-4">
