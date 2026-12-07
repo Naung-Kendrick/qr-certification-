@@ -788,7 +788,7 @@ export function AdminDashboard({
                           <div className="font-mono text-xs text-slate-500">
                             {cert.code} • {cert.studentId}
                             {cert.rank && (
-                              <span className="ml-1.5 rounded bg-[#0B1F3A] px-1.5 py-0.5 text-[10px] font-bold text-[#F3DC8B]">
+                              <span className="ml-1.5 rounded border border-[#D4C7A1] bg-[#FAF6E8] px-1.5 py-0.5 text-[10px] font-bold text-[#0B4384]">
                                 {cert.rank}
                               </span>
                             )}
@@ -904,7 +904,7 @@ export function AdminDashboard({
                                 {cert.code}
                               </span>
                               {cert.rank && (
-                                <span className="rounded bg-[#0B1F3A] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#F3DC8B]">
+                                <span className="rounded border border-[#D4C7A1] bg-[#FAF6E8] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0B4384]">
                                   Rank {cert.rank}
                                 </span>
                               )}

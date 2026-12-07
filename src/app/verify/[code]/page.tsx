@@ -394,11 +394,12 @@ async function CertificateRecord({
                 </p>
 
                 {cert.rank && (
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A234] bg-[#0B1F3A] px-4 py-1.5 text-xs font-semibold tracking-wider text-white shadow-2xs sm:text-sm print:py-1 print:text-xs">
-                    <span className="text-[11px] font-medium text-sky-200 uppercase">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A234] bg-gradient-to-r from-[#FAF6E8] to-[#F4ECCF] px-4 py-1.5 text-xs font-semibold tracking-wider shadow-2xs sm:text-sm print:py-1 print:text-xs">
+                    <span className="text-[11px] font-bold tracking-[0.14em] text-[#8B6914] uppercase">
                       Rank
                     </span>
-                    <span className="font-mono text-sm font-bold text-[#F3DC8B] sm:text-base">
+                    <span className="h-3 w-px bg-[#D4C7A1]" aria-hidden="true" />
+                    <span className="font-display text-sm font-bold text-[#0B4384] sm:text-base">
                       {cert.rank}
                     </span>
                   </div>
