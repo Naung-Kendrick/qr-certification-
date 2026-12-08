@@ -44,7 +44,7 @@ export function QrCodeDisplay({
       localFlag = false;
     }
 
-    const exportSize = 800;
+    const exportSize = 2000;
     const canvas = document.createElement("canvas");
     canvas.width = exportSize;
     canvas.height = exportSize;
@@ -56,7 +56,7 @@ export function QrCodeDisplay({
         width: exportSize,
         margin: 2,
         color: {
-          dark: "#0F172A",
+          dark: "#091B34",
           light: "#FFFFFF",
         },
         errorCorrectionLevel: "H",
@@ -89,8 +89,11 @@ export function QrCodeDisplay({
           ctx.fill();
 
           ctx.strokeStyle = "#E2E8F0";
-          ctx.lineWidth = 4;
+          ctx.lineWidth = 8;
           ctx.stroke();
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
 
           const maxLogo = Math.round(padSize * 0.78);
           const ratio = Math.min(maxLogo / logo.width, maxLogo / logo.height);
@@ -146,7 +149,13 @@ export function QrCodeDisplay({
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
+      <div
+        className={
+          compact
+            ? "bg-white p-0.5"
+            : "rounded-xl border border-slate-200 bg-white p-3 shadow-2xs"
+        }
+      >
         {dataUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

@@ -38,30 +38,30 @@ const STATUS_META: Record<
 > = {
   approved: {
     label: "Verified & Approved",
-    bannerBg: "bg-gradient-to-r from-[#021024] via-[#052659] to-[#021024]",
-    bannerBorder: "border-[#D4AF37]/55",
-    badgeBg: "bg-[#0E1627]/90 border border-[#D4AF37]/70",
-    badgeText: "text-[#F3DC8B]",
-    iconColor: "text-emerald-400",
+    bannerBg: "bg-white/90",
+    bannerBorder: "border-slate-200/90",
+    badgeBg: "bg-[#F0F4F9] border border-[#1E3A8A]/25",
+    badgeText: "text-[#052659]",
+    iconColor: "text-[#1E3A8A]",
     description: "",
   },
   pending: {
     label: "Pending Approval",
-    bannerBg: "bg-gradient-to-r from-[#021024] via-[#091A38] to-[#021024]",
-    bannerBorder: "border-amber-400/55",
-    badgeBg: "bg-amber-950/70 border border-amber-400/70",
-    badgeText: "text-amber-200",
-    iconColor: "text-amber-400",
+    bannerBg: "bg-white/90",
+    bannerBorder: "border-amber-200/90",
+    badgeBg: "bg-amber-50/80 border border-amber-200/80",
+    badgeText: "text-amber-800",
+    iconColor: "text-amber-600",
     description:
       "This record is registered and awaiting final sign-off from the approving authority.",
   },
   revoked: {
     label: "Credential Revoked",
-    bannerBg: "bg-gradient-to-r from-[#1A080C] via-[#3A0D16] to-[#1A080C]",
-    bannerBorder: "border-rose-400/55",
-    badgeBg: "bg-rose-950/80 border border-rose-400/70",
-    badgeText: "text-rose-200",
-    iconColor: "text-rose-400",
+    bannerBg: "bg-white/90",
+    bannerBorder: "border-rose-200/90",
+    badgeBg: "bg-rose-50/80 border border-rose-200/80",
+    badgeText: "text-rose-800",
+    iconColor: "text-rose-600",
     description:
       "This certificate has been revoked and is no longer valid for verification.",
   },
@@ -109,16 +109,15 @@ async function CertificateRecord({
 
   return (
     <div className="space-y-5 print:space-y-0">
-      {/* Verification Trust Bar */}
+      {/* Low-Key Verification Bar */}
       <section
         aria-label="Verification status"
-        className={`anim-cert-banner no-print flex flex-col gap-3 rounded-2xl border px-4 py-3.5 text-white shadow-md sm:flex-row sm:items-center sm:justify-between sm:px-5 ${meta.bannerBg} ${meta.bannerBorder}`}
+        className={`anim-cert-banner no-print flex flex-col gap-3 rounded-xl border px-4 py-2.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between ${meta.bannerBg} ${meta.bannerBorder}`}
       >
         <div className="flex flex-wrap items-center gap-3">
           <span
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-heading text-[11px] font-bold tracking-[0.12em] uppercase ${meta.badgeBg} ${meta.badgeText} ${
-              cert.approvalStatus === "approved" ? "anim-cert-status-pulse" : ""
-            }`}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-heading text-[11px] font-semibold tracking-wider uppercase ${meta.badgeBg} ${meta.badgeText} ${cert.approvalStatus === "approved" ? "anim-cert-status-pulse" : ""
+              }`}
           >
             {cert.approvalStatus === "approved" && (
               <ShieldCheck className={`h-3.5 w-3.5 ${meta.iconColor}`} aria-hidden="true" />
@@ -132,7 +131,7 @@ async function CertificateRecord({
             {meta.label}
           </span>
           {meta.description && (
-            <p className="text-xs font-medium text-slate-200 sm:text-sm">
+            <p className="text-xs font-medium text-slate-600 sm:text-sm">
               {meta.description}
             </p>
           )}
@@ -343,12 +342,12 @@ async function CertificateRecord({
                       className="aspect-[4/5] w-full object-cover"
                     />
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between gap-1.5 rounded-md bg-[#FAF8F2] px-2 py-1">
+                  <div className="mt-1.5 flex items-center justify-between gap-1.5 rounded-md bg-[#FAF8F2] px-2 py-1 print:justify-center">
                     <span className="whitespace-nowrap font-mono text-[10px] font-bold tracking-tight text-[#0B1F3A]">
                       {cert.studentId || cert.code}
                     </span>
                     {cert.approvalStatus === "approved" && (
-                      <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9.5px] font-semibold whitespace-nowrap text-emerald-700 ring-1 ring-emerald-200">
+                      <span className="print:hidden inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9.5px] font-semibold whitespace-nowrap text-emerald-700 ring-1 ring-emerald-200">
                         <BadgeCheck className="h-2.5 w-2.5" aria-hidden="true" />
                         Verified
                       </span>
