@@ -46,7 +46,7 @@ const EMPTY_FORM: CertificateInput = {
   approvedBy: "Ta’ang Land Immigration Department",
   approvedAt: new Date().toISOString().slice(0, 10),
   evidenceNote:
-    "Has satisfactorily completed a course in BASIC COMPUTER PROGRAM, organized and conducted by the Ta’ang Land Immigration Department, and has demonstrated competence in the practical use of the following computer software and applications: Windows 11, Microsoft Word 2021, Microsoft Excel 2021, Microsoft PowerPoint 2021, Basic Theoretical Concepts of Information Technology. The student has completed a minimum of 69 hours and 45 minutes of practical, hands-on training.",
+    "Has satisfactorily completed a course in BASIC COMPUTER PROGRAM, organized and conducted by the Ta’ang Land Immigration Department, and has demonstrated competence in the practical use of the following computer software and applications: Windows 11, Microsoft Word 2021, Microsoft Excel 2021, Microsoft PowerPoint 2021, Basic Theoretical Concepts of Information Technology. The student has completed a minimum of 70 hours of practical, hands-on training.",
   evidenceImageUrl: "/samples/evidence-seal.svg",
 };
 

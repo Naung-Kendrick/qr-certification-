@@ -329,7 +329,7 @@
   .print-cert-footer {
     display: flex !important;
     flex-direction: row !important;
-    justify-content: space-between !important;
+    justify-content: center !important;
     align-items: flex-end !important;
     margin-top: 18px !important;
     padding-top: 12px !important;

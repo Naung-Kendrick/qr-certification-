@@ -37,33 +37,37 @@ const STATUS_META: Record<
     bannerBorder: string;
     badgeBg: string;
     badgeText: string;
+    iconColor: string;
     description: string;
   }
 > = {
   approved: {
     label: "Verified & Approved",
-    bannerBg: "bg-emerald-50",
-    bannerBorder: "border-emerald-200",
-    badgeBg: "bg-emerald-600",
-    badgeText: "text-white",
+    bannerBg: "bg-gradient-to-r from-[#021024] via-[#052659] to-[#021024]",
+    bannerBorder: "border-[#D4AF37]/55",
+    badgeBg: "bg-[#0E1627]/90 border border-[#D4AF37]/70",
+    badgeText: "text-[#F3DC8B]",
+    iconColor: "text-emerald-400",
     description:
       "Authentic institutional credential verified against the live department registry.",
   },
   pending: {
     label: "Pending Approval",
-    bannerBg: "bg-amber-50",
-    bannerBorder: "border-amber-200",
-    badgeBg: "bg-amber-600",
-    badgeText: "text-white",
+    bannerBg: "bg-gradient-to-r from-[#021024] via-[#091A38] to-[#021024]",
+    bannerBorder: "border-amber-400/55",
+    badgeBg: "bg-amber-950/70 border border-amber-400/70",
+    badgeText: "text-amber-200",
+    iconColor: "text-amber-400",
     description:
       "This record is registered and awaiting final sign-off from the approving authority.",
   },
   revoked: {
     label: "Credential Revoked",
-    bannerBg: "bg-rose-50",
-    bannerBorder: "border-rose-200",
-    badgeBg: "bg-rose-600",
-    badgeText: "text-white",
+    bannerBg: "bg-gradient-to-r from-[#1A080C] via-[#3A0D16] to-[#1A080C]",
+    bannerBorder: "border-rose-400/55",
+    badgeBg: "bg-rose-950/80 border border-rose-400/70",
+    badgeText: "text-rose-200",
+    iconColor: "text-rose-400",
     description:
       "This certificate has been revoked and is no longer valid for verification.",
   },
@@ -138,26 +142,26 @@ async function CertificateRecord({
       {/* Verification Trust Bar */}
       <section
         aria-label="Verification status"
-        className={`anim-cert-banner no-print flex flex-col gap-3 rounded-2xl border px-4 py-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between ${meta.bannerBg} ${meta.bannerBorder}`}
+        className={`anim-cert-banner no-print flex flex-col gap-3 rounded-2xl border px-4 py-3.5 text-white shadow-md sm:flex-row sm:items-center sm:justify-between sm:px-5 ${meta.bannerBg} ${meta.bannerBorder}`}
       >
         <div className="flex flex-wrap items-center gap-3">
           <span
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase ${meta.badgeBg} ${meta.badgeText} ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-heading text-[11px] font-bold tracking-[0.12em] uppercase ${meta.badgeBg} ${meta.badgeText} ${
               cert.approvalStatus === "approved" ? "anim-cert-status-pulse" : ""
             }`}
           >
             {cert.approvalStatus === "approved" && (
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <ShieldCheck className={`h-3.5 w-3.5 ${meta.iconColor}`} aria-hidden="true" />
             )}
             {cert.approvalStatus === "pending" && (
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              <Clock className={`h-3.5 w-3.5 ${meta.iconColor}`} aria-hidden="true" />
             )}
             {cert.approvalStatus === "revoked" && (
-              <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+              <ShieldAlert className={`h-3.5 w-3.5 ${meta.iconColor}`} aria-hidden="true" />
             )}
             {meta.label}
           </span>
-          <p className="text-xs font-medium text-slate-700 sm:text-sm">
+          <p className="text-xs font-medium text-slate-200 sm:text-sm">
             {meta.description}
           </p>
         </div>
@@ -303,24 +307,52 @@ async function CertificateRecord({
         <div className="print-cert-inner relative z-10 px-6 py-8 sm:px-14 sm:py-11">
           {/* Crest & Ceremonial Heading */}
           <div className="anim-cert-crest flex flex-col items-center text-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/iLovePDF2-bg-removed.png"
-              alt="Ta’ang Land Immigration Department emblem"
-              className="h-18 w-auto drop-shadow-xs sm:h-24 print:h-16"
-            />
-            <div className="mt-2.5 text-[11px] font-bold tracking-[0.24em] text-[#8B6914] uppercase print:mt-1.5">
+            <div className="flex items-center justify-center gap-3 sm:gap-5">
+              <span
+                aria-hidden="true"
+                className="hidden h-px w-12 bg-gradient-to-r from-transparent via-[#D4AF37]/70 to-[#D4AF37] sm:block sm:w-20"
+              />
+              <div className="relative flex items-center justify-center rounded-full border-2 border-[#D4AF37]/85 bg-gradient-to-b from-[#FFFFFF] via-[#FCF9EE] to-[#F3E9C9] p-3 shadow-[0_12px_28px_-12px_rgba(2,16,36,0.3)] ring-4 ring-[#052659]/8 sm:p-3.5 print:p-2 print:shadow-none">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-1 rounded-full border border-dashed border-[#052659]/25"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/iLovePDF2-bg-removed.png"
+                  alt="Ta’ang Land Immigration Department emblem"
+                  className="relative z-10 h-22 w-auto drop-shadow-xs sm:h-28 print:h-18"
+                />
+              </div>
+              <span
+                aria-hidden="true"
+                className="hidden h-px w-12 bg-gradient-to-l from-transparent via-[#D4AF37]/70 to-[#D4AF37] sm:block sm:w-20"
+              />
+            </div>
+            <div className="mt-3 text-[10px] font-bold tracking-[0.26em] text-[#8B6914] uppercase sm:text-[11px] print:mt-1.5">
               {cert.institution || "Ta’ang Land Immigration Department"}
             </div>
-            <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-[0.04em] text-[#091B34] sm:text-5xl print:mt-1 print:text-4xl">
+            <h1 className="mt-1.5 w-full max-w-2xl font-display text-[clamp(1.6rem,4.6vw,3.1rem)] font-bold leading-tight tracking-[0.06em] text-[#091B34] sm:whitespace-nowrap print:mt-1 print:text-[2.45rem]">
               Certificate of Competence
             </h1>
-            <div className="mt-3 flex items-center gap-3 print:mt-1.5">
-              <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#C9A234] sm:w-14" />
-              <span className="text-[11px] font-semibold tracking-[0.18em] text-slate-500 uppercase sm:text-xs">
+            <div className="mt-3 flex w-full max-w-md items-center gap-3.5 print:mt-1.5">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C9A234]/75 to-[#C9A234]" />
+              <span className="shrink-0 text-[11px] font-semibold tracking-[0.2em] text-slate-500 uppercase sm:text-xs">
                 This is to certify that
               </span>
-              <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#C9A234] sm:w-14" />
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#C9A234]/75 to-[#C9A234]" />
+            </div>
+
+            {/* Centered Full-Width Student Name Plate aligned directly under Title */}
+            <div className="anim-cert-name mt-4 w-full max-w-2xl print:mt-2">
+              <h2 className="font-display text-[clamp(1.45rem,3.6vw,2.5rem)] font-bold leading-tight tracking-[0.06em] text-[#0B4384] uppercase print:text-[1.95rem]">
+                {cert.studentName}
+              </h2>
+              <div className="anim-cert-rule mx-auto mt-2.5 flex w-full max-w-md items-center justify-center gap-3 print:mt-1.5">
+                <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#0284C7]/70 to-[#0284C7]" />
+                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#D4AF37]" />
+                <span className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#0284C7]/70 to-[#0284C7]" />
+              </div>
             </div>
           </div>
 
@@ -369,17 +401,6 @@ async function CertificateRecord({
 
             {/* Center Narrative */}
             <div className="print-cert-body flex flex-col items-center text-center">
-              {/* Student Name Plate */}
-              <div className="anim-cert-name w-full max-w-xl pb-2 print:pb-1">
-                <h2 className="font-display text-2xl font-bold tracking-[0.04em] text-[#0B4384] uppercase sm:text-4xl print:text-3xl">
-                  {cert.studentName}
-                </h2>
-                <div className="anim-cert-rule mx-auto mt-2.5 flex items-center justify-center gap-2 print:mt-1.5">
-                  <span className="h-[1.5px] w-24 bg-gradient-to-r from-transparent to-[#0284C7] sm:w-36" />
-                  <span className="h-1.5 w-1.5 rotate-45 bg-[#C9A234]" />
-                  <span className="h-[1.5px] w-24 bg-gradient-to-l from-transparent to-[#0284C7] sm:w-36" />
-                </div>
-              </div>
 
               <p className="anim-cert-body mt-3.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-[15px] print:mt-2 print:text-[13px]">
                 has satisfactorily completed a course in{" "}
@@ -417,7 +438,7 @@ async function CertificateRecord({
                 <p className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#D4C7A1] bg-[#FAF6E8] px-4 py-1.5 text-xs font-medium text-slate-800 sm:text-sm print:py-1 print:text-xs">
                   <span>The student has completed a minimum of</span>
                   <strong className="font-semibold text-[#0B4384]">
-                    69 hours and 45 minutes
+                    70 hours
                   </strong>
                   <span>of practical, hands-on training.</span>
                 </p>
@@ -435,26 +456,14 @@ async function CertificateRecord({
                 )}
               </div>
 
-              {/* Registry Record & Authorized Signatory Row */}
-              <div className="print-cert-footer mt-8 flex w-full max-w-lg flex-col items-center justify-between gap-6 border-t border-[#E5DEC9] pt-6 pb-4 sm:flex-row sm:pb-2">
-                <div className="text-center sm:text-left">
-                  <div className="text-[10px] font-bold tracking-[0.16em] text-[#8B6914] uppercase">
-                    Registry Record
-                  </div>
-                  <div className="font-mono text-xs font-bold text-[#091B34]">
-                    {cert.code}
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-slate-600">
-                    Issued {cert.issueDate}
-                  </div>
-                </div>
-
+              {/* Authorized Signatory Row */}
+              <div className="print-cert-footer mt-8 flex w-full max-w-lg items-center justify-center border-t border-[#E5DEC9] pt-6 pb-4 sm:pb-2">
                 <div className="flex flex-col items-center text-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/signature.png"
                     alt="Signature of Tar Ru Jine"
-                    className="anim-cert-signature -mb-2 h-14 w-auto object-contain"
+                    className="anim-cert-signature -mb-3 h-20 w-auto object-contain sm:h-24 print:h-18"
                   />
                   <div className="h-px w-52 bg-[#0B1F3A]/70" />
                   <div className="mt-2 font-display text-sm font-bold tracking-wide text-[#091B34]">
