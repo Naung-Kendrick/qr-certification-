@@ -5,15 +5,10 @@ import {
   BadgeCheck,
   CheckCircle2,
   Clock,
-  Lock,
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
-import {
-  isAdminAuthenticated,
-  signCertificateCode,
-  verifyCertificateToken,
-} from "@/lib/auth";
+import { signCertificateCode } from "@/lib/auth";
 import { getCertificateByCode } from "@/lib/storage";
 import { QrCodeDisplay } from "@/components/QrCodeDisplay";
 import { PrintButton } from "@/components/PrintButton";
@@ -48,8 +43,7 @@ const STATUS_META: Record<
     badgeBg: "bg-[#0E1627]/90 border border-[#D4AF37]/70",
     badgeText: "text-[#F3DC8B]",
     iconColor: "text-emerald-400",
-    description:
-      "Authentic institutional credential verified against the live department registry.",
+    description: "",
   },
   pending: {
     label: "Pending Approval",
@@ -83,36 +77,12 @@ const COMPETENCE_ITEMS = [
 
 async function CertificateRecord({
   params,
-  searchParams,
 }: {
   params: Promise<{ code: string }>;
-  searchParams: Promise<{ t?: string }>;
 }) {
   await connection();
   const { code } = await params;
-  const { t } = await searchParams;
   const decodedCode = decodeURIComponent(code);
-
-  const hasValidToken = verifyCertificateToken(decodedCode, t);
-  const isAdmin = hasValidToken ? false : await isAdminAuthenticated();
-
-  if (!hasValidToken && !isAdmin) {
-    return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-amber-50 text-amber-700">
-          <Lock className="h-7 w-7" aria-hidden="true" />
-        </div>
-        <h1 className="font-display text-2xl font-semibold text-[#0B1F3A]">
-          Official QR Scan Required
-        </h1>
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-          For student privacy and security, certificates can only be viewed by
-          scanning the official signed QR code printed on the certificate.
-          Manual URL changes or unsigned links are not permitted.
-        </p>
-      </div>
-    );
-  }
 
   const cert = await getCertificateByCode(decodedCode);
 
@@ -161,9 +131,11 @@ async function CertificateRecord({
             )}
             {meta.label}
           </span>
-          <p className="text-xs font-medium text-slate-200 sm:text-sm">
-            {meta.description}
-          </p>
+          {meta.description && (
+            <p className="text-xs font-medium text-slate-200 sm:text-sm">
+              {meta.description}
+            </p>
+          )}
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           <CopyLinkButton code={cert.code} token={signedToken} />
@@ -487,10 +459,8 @@ async function CertificateRecord({
 
 export default function VerifyPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ code: string }>;
-  searchParams: Promise<{ t?: string }>;
 }) {
   return (
     <div className="print-page-wrapper min-h-screen bg-[#F0F4F9]">
@@ -505,7 +475,7 @@ export default function VerifyPage({
             </div>
           }
         >
-          <CertificateRecord params={params} searchParams={searchParams} />
+          <CertificateRecord params={params} />
         </Suspense>
       </main>
     </div>
