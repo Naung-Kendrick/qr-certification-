@@ -138,11 +138,13 @@ async function CertificateRecord({
       {/* Verification Trust Bar */}
       <section
         aria-label="Verification status"
-        className={`no-print flex flex-col gap-3 rounded-2xl border px-4 py-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between ${meta.bannerBg} ${meta.bannerBorder}`}
+        className={`anim-cert-banner no-print flex flex-col gap-3 rounded-2xl border px-4 py-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between ${meta.bannerBg} ${meta.bannerBorder}`}
       >
         <div className="flex flex-wrap items-center gap-3">
           <span
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase ${meta.badgeBg} ${meta.badgeText}`}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase ${meta.badgeBg} ${meta.badgeText} ${
+              cert.approvalStatus === "approved" ? "anim-cert-status-pulse" : ""
+            }`}
           >
             {cert.approvalStatus === "approved" && (
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -166,7 +168,12 @@ async function CertificateRecord({
       </section>
 
       {/* Ceremonial Certificate of Competence Card */}
-      <article className="print-certificate relative overflow-hidden rounded-2xl border border-[#D4C7A1]/80 bg-gradient-to-br from-[#FFFEFB] via-[#FCFBF6] to-[#F7F5EE] shadow-[0_24px_60px_-20px_rgba(11,31,58,0.22)]">
+      <article className="anim-cert-card print-certificate relative overflow-hidden rounded-2xl border border-[#D4C7A1]/80 bg-gradient-to-br from-[#FFFEFB] via-[#FCFBF6] to-[#F7F5EE] shadow-[0_24px_60px_-20px_rgba(11,31,58,0.22)]">
+        {/* One-time subtle gold-foil security sheen on arrival */}
+        <div
+          aria-hidden="true"
+          className="anim-cert-sheen pointer-events-none absolute inset-y-0 left-0 z-30 w-1/3 bg-gradient-to-r from-transparent via-[#F3DC8B]/30 to-transparent"
+        />
         {/* Subtle Centered Watermark Emblem */}
         <div
           aria-hidden="true"
@@ -295,7 +302,7 @@ async function CertificateRecord({
         {/* Certificate Content */}
         <div className="print-cert-inner relative z-10 px-6 py-8 sm:px-14 sm:py-11">
           {/* Crest & Ceremonial Heading */}
-          <div className="flex flex-col items-center text-center">
+          <div className="anim-cert-crest flex flex-col items-center text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/iLovePDF2-bg-removed.png"
@@ -320,9 +327,9 @@ async function CertificateRecord({
           {/* Mobile-First Order: Portrait first on phones; Right Column on md+ and print */}
           <div className="print-cert-grid mt-6 grid items-start gap-7 md:mt-7 md:grid-cols-[1fr_214px] md:gap-9">
             {/* Student Portrait (with stamped official seal on bottom-left corner) & QR Badge */}
-            <div className="print-cert-aside order-first flex flex-col items-center gap-4 md:order-last">
+            <div className="anim-cert-portrait print-cert-aside order-first flex flex-col items-center gap-4 md:order-last">
               {/* Ceremonial Matte Portrait Frame + Official Stamp */}
-              <div className="relative w-44 sm:w-48 print:w-40">
+              <div className="relative w-52 sm:w-52 print:w-40">
                 <div className="overflow-hidden rounded-xl border border-[#C9A234]/60 bg-white p-1.5 shadow-md ring-1 ring-[#0B1F3A]/10">
                   <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -350,12 +357,12 @@ async function CertificateRecord({
                 <img
                   src="/official-seal.png"
                   alt="Official T.L.G (P.S.L.F) Department Seal"
-                  className="pointer-events-none absolute -bottom-6 -left-10 z-20 h-24 w-24 select-none object-contain opacity-95 mix-blend-multiply sm:-bottom-7 sm:-left-12 sm:h-28 sm:w-28 print:-bottom-5 print:-left-9 print:h-24 print:w-24"
+                  className="anim-cert-seal pointer-events-none absolute bottom-7 -left-10 z-20 h-24 w-24 select-none object-contain opacity-95 mix-blend-multiply sm:bottom-8 sm:-left-11 sm:h-28 sm:w-28 print:-bottom-5 print:-left-9 print:h-24 print:w-24"
                 />
               </div>
 
               {/* Framed Verification QR */}
-              <div className="print-cert-qr hidden w-44 items-center justify-center rounded-xl border border-[#C9A234]/60 bg-white p-2 shadow-md ring-1 ring-[#0B1F3A]/10 sm:w-48 md:flex print:flex print:w-40">
+              <div className="print-cert-qr hidden w-52 items-center justify-center rounded-xl border border-[#C9A234]/60 bg-white p-2 shadow-md ring-1 ring-[#0B1F3A]/10 md:flex print:flex print:w-40">
                 <QrCodeDisplay code={cert.code} token={signedToken} size={148} compact />
               </div>
             </div>
@@ -363,18 +370,18 @@ async function CertificateRecord({
             {/* Center Narrative */}
             <div className="print-cert-body flex flex-col items-center text-center">
               {/* Student Name Plate */}
-              <div className="w-full max-w-xl pb-2 print:pb-1">
+              <div className="anim-cert-name w-full max-w-xl pb-2 print:pb-1">
                 <h2 className="font-display text-2xl font-bold tracking-[0.04em] text-[#0B4384] uppercase sm:text-4xl print:text-3xl">
                   {cert.studentName}
                 </h2>
-                <div className="mx-auto mt-2.5 flex items-center justify-center gap-2 print:mt-1.5">
+                <div className="anim-cert-rule mx-auto mt-2.5 flex items-center justify-center gap-2 print:mt-1.5">
                   <span className="h-[1.5px] w-24 bg-gradient-to-r from-transparent to-[#0284C7] sm:w-36" />
                   <span className="h-1.5 w-1.5 rotate-45 bg-[#C9A234]" />
                   <span className="h-[1.5px] w-24 bg-gradient-to-l from-transparent to-[#0284C7] sm:w-36" />
                 </div>
               </div>
 
-              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-[15px] print:mt-2 print:text-[13px]">
+              <p className="anim-cert-body mt-3.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-[15px] print:mt-2 print:text-[13px]">
                 has satisfactorily completed a course in{" "}
                 <strong className="font-semibold text-[#091B34] uppercase">
                   {cert.program || "BASIC COMPUTER PROGRAM"}
@@ -388,7 +395,7 @@ async function CertificateRecord({
               </p>
 
               {/* Balanced 2 + 2 + 1 Centered Curriculum Card */}
-              <ul className="print-cert-competencies mt-5 grid w-full max-w-lg gap-x-5 gap-y-2.5 rounded-xl border border-[#E2D9C0] bg-white/85 px-5 py-4 text-left text-sm font-medium text-slate-800 shadow-2xs sm:grid-cols-2 print:mt-3 print:gap-y-1.5 print:px-4 print:py-2.5 print:text-[13px]">
+              <ul className="anim-cert-body print-cert-competencies mt-5 grid w-full max-w-lg gap-x-5 gap-y-2.5 rounded-xl border border-[#E2D9C0] bg-white/85 px-5 py-4 text-left text-sm font-medium text-slate-800 shadow-2xs sm:grid-cols-2 print:mt-3 print:gap-y-1.5 print:px-4 print:py-2.5 print:text-[13px]">
                 {COMPETENCE_ITEMS.map((item, idx) => (
                   <li
                     key={item}
@@ -447,7 +454,7 @@ async function CertificateRecord({
                   <img
                     src="/signature.png"
                     alt="Signature of Tar Ru Jine"
-                    className="-mb-2 h-14 w-auto object-contain"
+                    className="anim-cert-signature -mb-2 h-14 w-auto object-contain"
                   />
                   <div className="h-px w-52 bg-[#0B1F3A]/70" />
                   <div className="mt-2 font-display text-sm font-bold tracking-wide text-[#091B34]">
