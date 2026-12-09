@@ -534,14 +534,21 @@ export function AdminDashboard({
               Upload student ID photos, correct records, and export QR codes.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={openCreate}
-            className="btn-press inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#052659] px-4 py-2.5 font-heading text-sm font-semibold text-white shadow-2xs hover:bg-[#1E3A8A]"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Issue Certificate</span>
-          </button>
+          {certificates.length < 50 ? (
+            <button
+              type="button"
+              onClick={openCreate}
+              className="btn-press inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#052659] px-4 py-2.5 font-heading text-sm font-semibold text-white shadow-2xs hover:bg-[#1E3A8A]"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Issue Certificate</span>
+            </button>
+          ) : (
+            <span className="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/60 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-[#052659] shadow-2xs">
+              <Lock className="h-3.5 w-3.5 text-[#8B6914]" aria-hidden="true" />
+              Fixed Registry: 50 / 50
+            </span>
+          )}
         </div>
 
         {/* Interactive Summary Cards (including Photo Readiness) */}
@@ -837,14 +844,6 @@ export function AdminDashboard({
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                           Edit
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTarget(cert)}
-                          aria-label={`Delete ${cert.studentName}`}
-                          className="btn-press rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                        >
-                          <Trash2 className="h-4 w-4" aria-hidden="true" />
-                        </button>
                       </div>
                     </div>
                   </div>
@@ -953,14 +952,6 @@ export function AdminDashboard({
                               >
                                 <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                                 Edit
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setDeleteTarget(cert)}
-                                aria-label={`Delete ${cert.studentName}`}
-                                className="btn-press rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                              >
-                                <Trash2 className="h-4 w-4" aria-hidden="true" />
                               </button>
                             </div>
                           </td>
@@ -1150,24 +1141,27 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              {/* 2. Student & Certificate Details */}
+              {/* 2. Student & Certificate Details (Fixed Name, Code, and ID) */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="field-code"
                     className="mb-1 block text-xs font-semibold text-slate-700"
                   >
-                    Certificate Code <span className="text-rose-600">*</span>
+                    Certificate Code {editingId ? "(Fixed)" : "*"}
                   </label>
                   <input
                     id="field-code"
                     type="text"
                     required
+                    readOnly={Boolean(editingId)}
                     value={form.code}
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, code: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900"
+                    className={`w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm ${
+                      editingId ? "bg-slate-100 text-slate-600" : "text-slate-900"
+                    }`}
                   />
                 </div>
                 <div>
@@ -1175,16 +1169,19 @@ export function AdminDashboard({
                     htmlFor="field-student-id"
                     className="mb-1 block text-xs font-semibold text-slate-700"
                   >
-                    Student ID
+                    Student ID {editingId ? "(Fixed)" : ""}
                   </label>
                   <input
                     id="field-student-id"
                     type="text"
+                    readOnly={Boolean(editingId)}
                     value={form.studentId}
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, studentId: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900"
+                    className={`w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm ${
+                      editingId ? "bg-slate-100 text-slate-600" : "text-slate-900"
+                    }`}
                   />
                 </div>
               </div>
@@ -1195,12 +1192,13 @@ export function AdminDashboard({
                     htmlFor="field-student-name"
                     className="mb-1 block text-xs font-semibold text-slate-700"
                   >
-                    Student Full Name <span className="text-rose-600">*</span>
+                    Student Full Name {editingId ? "(Fixed)" : "*"}
                   </label>
                   <input
                     id="field-student-name"
                     type="text"
                     required
+                    readOnly={Boolean(editingId)}
                     value={form.studentName}
                     onChange={(e) =>
                       setForm((prev) => ({
@@ -1208,7 +1206,9 @@ export function AdminDashboard({
                         studentName: e.target.value,
                       }))
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900"
+                    className={`w-full rounded-xl border border-slate-300 px-3 py-2 text-sm ${
+                      editingId ? "bg-slate-100 font-semibold text-slate-700" : "text-slate-900"
+                    }`}
                   />
                 </div>
                 <div>

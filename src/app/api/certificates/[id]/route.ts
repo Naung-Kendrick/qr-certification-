@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated, signCertificateCode } from "@/lib/auth";
 import {
-  deleteCertificate,
   getCertificateById,
   updateCertificate,
 } from "@/lib/storage";
@@ -39,7 +38,12 @@ export async function PATCH(
   try {
     const { id } = await context.params;
     const body = (await request.json()) as Partial<CertificateInput>;
-    const updated = await updateCertificate(id, body);
+    // Keep code, studentId, and studentName fixed for the 50-student registry
+    const safeUpdates: Partial<CertificateInput> = { ...body };
+    delete safeUpdates.code;
+    delete safeUpdates.studentId;
+    delete safeUpdates.studentName;
+    const updated = await updateCertificate(id, safeUpdates);
     return NextResponse.json({
       certificate: {
         ...updated,
@@ -52,20 +56,13 @@ export async function PATCH(
   }
 }
 
-export async function DELETE(
-  _request: Request,
-  context: { params: Promise<{ id: string }> }
-) {
+export async function DELETE() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  try {
-    const { id } = await context.params;
-    await deleteCertificate(id);
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to delete certificate";
-    return NextResponse.json({ error: message }, { status: 400 });
-  }
+  return NextResponse.json(
+    { error: "Fixed 50-student registry records cannot be deleted." },
+    { status: 403 }
+  );
 }

@@ -26,6 +26,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    const existingAll = await listCertificates();
+    if (existingAll.length >= 50) {
+      return NextResponse.json(
+        { error: "Fixed 50-student registry limit reached. Edit an existing record instead." },
+        { status: 403 }
+      );
+    }
+
     const body = (await request.json()) as Partial<CertificateInput>;
     if (!body.code?.trim() || !body.studentName?.trim() || !body.program?.trim()) {
       return NextResponse.json(
