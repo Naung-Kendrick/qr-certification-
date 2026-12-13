@@ -60,6 +60,7 @@ const STUDENT_NAMES = [
   "Lway A Than Oo",
   "Lway Nandar Soe",
   "Lway Su Su Htwe",
+  "Mai Thar Nyi",
 ];
 
 const SEED_CERTIFICATES: Certificate[] = STUDENT_NAMES.map((studentName, idx) => {

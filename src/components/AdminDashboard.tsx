@@ -534,7 +534,7 @@ export function AdminDashboard({
               Upload student ID photos, correct records, and export QR codes.
             </p>
           </div>
-          {certificates.length < 50 ? (
+          {certificates.length < 51 ? (
             <button
               type="button"
               onClick={openCreate}
@@ -546,7 +546,7 @@ export function AdminDashboard({
           ) : (
             <span className="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/60 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-[#052659] shadow-2xs">
               <Lock className="h-3.5 w-3.5 text-[#8B6914]" aria-hidden="true" />
-              Fixed Registry: 50 / 50
+              Fixed Registry: 51 / 51
             </span>
           )}
         </div>
@@ -708,7 +708,7 @@ export function AdminDashboard({
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700"
             >
-              <option value="code-asc">Sort: Code (001–050)</option>
+              <option value="code-asc">Sort: Code (001–051)</option>
               <option value="name-asc">Sort: Name (A–Z)</option>
               <option value="needs-photo">Sort: Needs Photo First</option>
               <option value="recent">Sort: Recently Updated</option>
